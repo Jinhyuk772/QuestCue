@@ -1,0 +1,18 @@
+# QuestCue
+
+WoW Classic (Forever 1.60 / Classic Era) 영문 클라이언트용 한국어 퀘스트 큐 카드.
+지금 보는 퀘스트의 한국어 요약 · 인물 · 던질 말, 그리고 영어 공부용 접는 칸(영단어 · 전치사 · 문장 해석)을 보여 줍니다. 읽기 전용이며 보호된 기능은 쓰지 않습니다.
+
+## 설치
+WowUp → Get Addons → Install from URL → `https://github.com/Jinhyuk772/QuestCue`
+
+## 한글 글꼴
+한글 글꼴 파일은 저장소에 들어 있지 않습니다. 아래 중 한 곳에 `2002.ttf` 가 있으면 한글이 나옵니다.
+- `Interface\AddOns\NameLens_Font\2002.ttf`
+- `Interface\AddOns\QuestCue\Fonts\2002.ttf`
+
+## 명령어
+- `/qcue fold` : 영단어 → 전치사 → 문장 해석 → 전부 접기 순서로 넘김
+- `/qcue words` · `/qcue preps` · `/qcue sents` : 칸 하나씩 여닫기
+- `/qcue scroll up` · `/qcue scroll down` : 긴 카드 넘기기
+- `/qcue move` : 카드 위치 옮기기
