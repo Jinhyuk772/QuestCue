@@ -2,13 +2,12 @@
 ## Title: QuestCue
 ## Notes: Shows a pre-baked Korean cue card (read-aloud lines, talking point, word list) for the quest you are looking at, on the left-monitor Offhand panel. Read-only: no secure frames, no hooks on protected functions.
 ## Author: Noowanda
-## Version: 0.3.1
+## Version: 0.3.5
 ## SavedVariables: QuestCueDB
 ## OptionalDeps: NameLens, Offhand
 ## X-Category: Quests
 
 Data.lua
-Vocab.lua
-Sentences.lua
+StudyIndex.lua
 Zones.lua
 QuestCue.lua

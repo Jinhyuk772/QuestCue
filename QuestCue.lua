@@ -1,4 +1,4 @@
--- QuestCue 0.3.1: 지금 보는 퀘스트의 큐 카드(한국어 읽을 거리 · 단어)를 왼쪽 모니터(Offhand) 패널에 띄운다. 읽기 전용.
+-- QuestCue 0.3.5 (공부 데이터는 QuestCue_Study 에서 처음 열 때 불러옴): 지금 보는 퀘스트의 큐 카드(한국어 읽을 거리 · 단어)를 왼쪽 모니터(Offhand) 패널에 띄운다. 읽기 전용.
 -- 데이터: Data.lua 의 QuestCueData[id] = {t, lvl, z, g, e, ko, say, talk = {{키워드, 이유}|키워드, ...}, hl = {{이름, n|i|z|m|o}, ...},
 --         main, story, st("\n" 로 이은 사연 문장들), w = {{word, 뜻}, ...}} · QuestCueMeta = {baked, count}
 --         cue = {who, why, bg, pt, q = {영어, 뜻}, pg, re} (11-19 방송 큐카드 표: 수락 누구·왜·사연·포인트·명대사 / 진행 재촉 / 완료 반응) — 카드 화면은 수락·진행·완료 칩 + 세 구역 표
@@ -11,7 +11,11 @@
 --
 --         접이식 공부 구역(0.3.0, 11-22): Vocab.lua 의 QuestCueVocab[id] = {w = {{g(v|n|a), 기본형, 나온 꼴, 뜻, 출처 구절}..}, p = {{chunk, 뜻, 이유, 전치사}..}} →
 --         '영단어'(동사 → 명사 → 형용사·부사) · '전치사' 접이, Sentences.lua 의 QuestCueSents[id] = {{ph(a|p|c), 영어 문장, 한국어, 메모}..} → '문장 해석' 접이.
---         카드 맨 위(제목 줄 바로 아래, 인물 · 수락/진행/완료 위)에 머리줄이 한 줄로 나란히(안 들어가면 한 줄씩), 기본은 접힘 — 펼친 구역은 그 자리에서 열려 아래를 밀어냄. 펼침 상태는 QuestCueDB.fold = {words=true, preps=true, sents=true} 에 저장(카드 · 세션을 넘어 유지).
+--         카드 맨 위(제목 줄 바로 아래, 인물 · 수락/진행/완료 위)에 머리줄이 한 줄로 나란히(안 들어가면 한 줄씩), 기본은 접힘 — 펼친 구역은 그 자리에서 열려 아래를 밀어냄. 펼침 상태는 QuestCueDB.fold = {words=true, preps=true, sents=true}.
+--         0.3.3(11-22 사용자 '기본은 맨 위, 감지마다는 마지막 상태 · 마지막 위치 유지 — 몬스터 카운트마다 접혀서'): 퀘스트마다 펼침 · 스크롤을
+--         QuestCueDB.qstate[id] = {f = 펼침 표, s = 스크롤, t = 마지막으로 만진 때} 에 기억(리로드 넘어 유지, 최근 60개). 처음 보는 퀘스트 = 다 접힘 · 맨 위.
+--         그 뒤 어떤 경로로 다시 뜨든(대화 · 수락 · 몬스터 카운트 · 로그 선택 · ◀ ▶ · 목록 · 카드 탭 · 리로드) 그 퀘스트에서 마지막으로 보던 그대로. db.fold = 지금 카드의 펼침 표(FD.sync 가 바꿔 끼움).
+--         예전 '단계(수락 · 진행 · 완료)가 바뀌면 그 구역 머리로' 스크롤은 없앰(0.3.2).
 --         여닫기: 머리줄 클릭(마우스) · /qcue fold [words|preps|sents|all|none] (인자 없으면 하나씩 돌려 열기) · /qcue words|preps|sents · /qcue scroll up|down —
 --         컨트롤러는 ConsolePort 매크로로 /qcue 슬래시를 부름. 새 보호 API · 키 바인딩 · 키보드/게임패드 입력 없음. 해당 데이터가 없는 카드는 아무것도 안 그림.
 --
@@ -43,7 +47,6 @@ local zoneKey, zoneManual, zoneModels = nil, false, {}   -- 지역 탭: 보는 �
 local showDigest, showList, backToCard, stepLog, togglePin, toggleSettings, resetAll, applyBg, render, toggleKeyOnly, applyScroll, scrollBy, setHeight
 local doneCtx            -- 완료/진행 확인 창을 연 퀘스트 id(그 카드에서는 완료 묶음을 맨 위로)
 local scrollOff, lastKey = 0, nil   -- 본문 스크롤(px) · 스크롤을 처음으로 되돌릴 기준(보는 퀘스트/화면)
-local lastPhaseKey = nil      -- 카드의 (퀘스트 + 수락/진행/완료) — 바뀔 때만 현재 구역 머리가 맨 위로 오게 스크롤(그 뒤 사용자 스크롤은 안 건드림)
 local snap = nil          -- 퀘스트 목표 스냅샷(진행 감지)
 local scanPending = false
 -- 11-18 버그 수리: 로그 선택 따라가기는 '사용자가 로그에서 다른 퀘스트를 실제로 고른 한 번'만. 스톡 로그가 수락 · 삭제 · 갱신 때 같은/밀린 선택을 다시 부르는 것,
@@ -334,17 +337,35 @@ function FD.hi(text, w, base)
   return base .. esc(text) .. "|r"
 end
 -- 카드 id 의 접이 구역들: [{key, name, c, n, rows = {{lab, text, indent}}}] — 데이터가 없는 구역은 빠짐
-function FD.build(id)
+FD.tagc = "|cffc8a24a"
+-- 카드의 말투 한 줄(v.t = 한국어 설명, v.tc = 원문 단서 낱말들) — 없으면 nil
+function FD.tone(v)
+  if type(v) ~= "table" or type(v.t) ~= "string" or v.t == "" then return nil end
+  local txt = WARM .. esc(v.t) .. "|r"
+  if type(v.tc) == "table" and #v.tc > 0 then
+    local cs = {}
+    for _, c in ipairs(v.tc) do if type(c) == "string" then cs[#cs + 1] = ENHI .. esc(c) .. "|r" end end
+    if #cs > 0 then txt = txt .. " " .. DIM .. "← |r" .. table.concat(cs, DIM .. ", |r") end
+  end
+  return txt
+end
+function FD.buildFull(id)
   local out = {}
   local v = FD.vdata(id)
+  local vdata_t = v
   if v then
     local rows, n, lastG = {}, 0, nil
+    local tone = FD.tone(v)
+    if tone then rows[1] = {lab = "말투", text = tone, indent = true} end
     for _, e in ipairs(type(v.w) == "table" and v.w or {}) do
       if type(e) == "table" and type(e[3]) == "string" and type(e[4]) == "string" then
         n = n + 1
         local head = ENHI .. esc(e[3]) .. "|r"
         if type(e[2]) == "string" and e[2]:lower() ~= e[3]:lower() then head = head .. DIM .. " (" .. esc(e[2]) .. ")|r" end
-        local txt = head .. "  " .. FD.body .. esc(e[4]) .. "|r"
+        local tagp = ""
+        if type(e[6]) == "string" and e[6] ~= "" then tagp = FD.tagc .. "[" .. esc(e[6]) .. "]|r " end   -- 말투 꼬리표(고어 · 문어 ...) 0.3.4
+        local txt = head .. "  " .. tagp .. FD.body .. esc(e[4]) .. "|r"
+        if type(e[7]) == "string" and e[7] ~= "" then txt = txt .. DIM .. "  = " .. esc(e[7]) .. "|r" end
         if type(e[5]) == "string" and e[5] ~= "" then txt = txt .. "\n" .. FD.hi(e[5], e[3], DIM) end
         rows[#rows + 1] = {lab = (e[1] ~= lastG) and (FD.glab[e[1]] or "") or "", text = txt, indent = true}
         lastG = e[1]
@@ -365,6 +386,8 @@ function FD.build(id)
   local sx = FD.sdata(id)
   if sx then
     local rows, n, lastP = {}, 0, nil
+    local tone = FD.tone(vdata_t)
+    if tone then rows[1] = {lab = "말투", text = tone, indent = true} end
     for _, e in ipairs(sx) do
       if type(e) == "table" and type(e[2]) == "string" and type(e[3]) == "string" then
         n = n + 1
@@ -375,6 +398,47 @@ function FD.build(id)
       end
     end
     if n > 0 then out[#out + 1] = {key = "sents", name = FD.list[3].name, c = FD.list[3].c, n = n, rows = rows} end
+  end
+  return out
+end
+
+-- 0.3.5 공부 데이터(Vocab · Sentences)는 LoadOnDemand 애드온 QuestCue_Study 에 따로 — 접이 구역을 처음 여는 순간에만 불러옴.
+-- 머리줄 개수는 StudyIndex.lua(QuestCueStudyIdx[id] = {영단어, 전치사, 문장})에서. 읽기만 하는 일반 LoadAddOn, 보호 함수 없음.
+function FD.loaded() return type(_G.QuestCueVocab) == "table" or type(_G.QuestCueSents) == "table" end
+function FD.idx(id) local t = _G.QuestCueStudyIdx; t = type(t) == "table" and t[id]; return type(t) == "table" and t or nil end
+function FD.ensure()
+  if FD.loaded() then return true end
+  if FD.failed then return false end
+  local fn = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
+  local ok, a, b
+  if fn then ok, a, b = pcall(fn, "QuestCue_Study") end
+  if FD.loaded() then return true end
+  FD.failed = true
+  local why = (not fn) and "LoadAddOn 없음" or (not ok and tostring(a)) or (b and tostring(b)) or "알 수 없음"
+  cprint("영단어 · 문장 데이터(QuestCue_Study)를 못 불러왔습니다 (" .. why .. "). 애드온 목록에서 QuestCue_Study 를 켜고 /reload 하세요.")
+  return false
+end
+-- 이 퀘스트의 펼침 표에 열린 구역이 있나(지금 카드면 db.fold, 아니면 저장된 qstate)
+function FD.wantOpen(id)
+  if not db then return false end
+  local f
+  if id == FD.cur and type(db.fold) == "table" then f = db.fold
+  elseif type(db.qstate) == "table" and type(db.qstate[id]) == "table" then f = db.qstate[id].f end
+  return type(f) == "table" and next(f) ~= nil
+end
+function FD.build(id)
+  if FD.loaded() then return FD.buildFull(id) end
+  local ix = FD.idx(id)
+  if not ix then
+    if FD.wantOpen(id) and FD.ensure() then return FD.buildFull(id) end
+    return {}
+  end
+  local open = FD.wantOpen(id)
+  if open and FD.ensure() then return FD.buildFull(id) end
+  local out = {}
+  for i, f in ipairs(FD.list) do
+    local n = tonumber(ix[i]) or 0
+    if n > 0 then out[#out + 1] = {key = f.key, name = f.name, c = f.c, n = n, rows = {{lab = "", text = DIM .. "공부 데이터를 못 불러왔습니다" .. "|r"}}} end
   end
   return out
 end
@@ -1341,6 +1405,7 @@ function zoneStep(step)
 end
 function render()
   if not card then return end
+  if view == "card" then FD.sync() end   -- 퀘스트가 바뀌었으면 그 퀘스트의 펼침 표로 바꿔 끼움
   for _, b in ipairs(card.toks) do b:Hide(); b.used = false end
   for _, d in ipairs(card.divs) do d:Hide() end
   hideCue()
@@ -1803,7 +1868,6 @@ function render()
         local free = (ph.key == "accept" and not hasAcc and ko ~= "")   -- 표 내용이 없는 옛 카드: 한국어 요약 전체가 수락 구역 본문
         if #list > 0 or free then drawSection(ph.key, ph.name, ph.c, list, (ph.key == phase) and 1 or DIMA, free) end
       end
-      if v3 and secTop.accept then firstSec = "accept" end   -- v3: 수락 때는 인물 블록이 보이도록 맨 위에서 시작
       if talk ~= "" or say ~= "" then divider() end
       put(card.talkh, 1); put(card.talk, 8); put(card.say, 8); put(card.words, 8)
       if v3 and enrows and #enrows > 0 then drawSection(ENBLOCK.key, ENBLOCK.name, ENBLOCK.c, enrows, 1) end   -- 맨 아래: 영어(원문)
@@ -1823,17 +1887,12 @@ function render()
   card:SetHeight((db and db.height) or DEF.height)
   content:SetSize(W(), card.contentH)
   local key = view .. ":" .. (view == "card" and tostring(current) or (view == "zone" and tostring(zoneKey) or ""))
-  local jump = false
   if key ~= lastKey then
-    scrollOff = (view == "zone" and zoneKey and type(db.zscroll) == "table" and tonumber(db.zscroll[zoneKey])) or 0   -- 지역 노트는 보던 자리에서 이어 읽기
-    lastKey = key; jump = true
-  end   -- 보는 퀘스트 · 화면이 바뀌면 맨 위로, 실시간 갱신은 그대로 둠
-  -- 카드의 단계(수락 · 진행 · 완료)가 바뀌거나 퀘스트가 바뀔 때만: 지금 구역의 머리를 맨 위로(첫 구역이면 맨 위 그대로). 그 뒤 사용자 스크롤은 안 건드림.
-  local pk = (view == "card" and card.phase) and (key .. ":" .. card.phase) or nil
-  if pk ~= lastPhaseKey then lastPhaseKey = pk; jump = jump or pk ~= nil end
-  if jump and pk and card.secTop and card.secTop[card.phase] then
-    scrollOff = (card.firstSec == card.phase) and 0 or card.secTop[card.phase]
-  end
+    if view == "zone" then scrollOff = (zoneKey and type(db.zscroll) == "table" and tonumber(db.zscroll[zoneKey])) or 0   -- 지역 노트는 보던 자리에서 이어 읽기
+    elseif view == "card" then scrollOff = FD.pos(current)   -- 0.3.3: 그 퀘스트에서 마지막으로 보던 자리(처음 보는 퀘스트는 맨 위)
+    else scrollOff = 0 end
+    lastKey = key
+  end   -- 같은 카드의 감지 · 실시간 갱신은 스크롤을 안 건드림(예전 '단계가 바뀌면 그 구역 머리로'는 0.3.2 에서 없앰)
   card:EnableMouse(moving or view == "digest")
   applyLocks()
   applyScroll()
@@ -1847,6 +1906,7 @@ function applyScroll()
   scrollOff = max(0, min(scrollOff, maxOff))
   card.scrollOff = scrollOff
   if view == "zone" and zoneKey and db and type(db.zscroll) == "table" then db.zscroll[zoneKey] = scrollOff end
+  if view == "card" and current and current == FD.cur then FD.st(current).s = scrollOff end   -- 그 퀘스트의 마지막 위치
   card.content:ClearAllPoints()
   card.content:SetPoint("TOPLEFT", card.vp, "TOPLEFT", 0, scrollOff)
   for i = 1, card.ntok or 0 do
@@ -1880,6 +1940,7 @@ end
 -- 접이 구역 여닫기: want = true 펴기 · false 접기 · nil 뒤집기. 상태는 db.fold(SavedVariables). 펴면 맨 위로 스크롤.
 function FD.toggle(key, want)
   if not db then return end
+  FD.sync()
   if type(db.fold) ~= "table" then db.fold = {} end
   local open = db.fold[key] and true or false
   if want == nil then want = not open end
@@ -1888,6 +1949,45 @@ function FD.toggle(key, want)
     render()
     if want and view == "card" then scrollOff = 0; applyScroll() end   -- 접이 구역은 맨 위 — 머리줄 줄이 보이게 처음으로
   end
+end
+-- 0.3.3 퀘스트별 마지막 상태: QuestCueDB.qstate[id] = {f = 펼침 표, s = 스크롤(px), t = 마지막으로 만진 때}.
+-- 기본(다 접힘 · 맨 위)은 적어 두지 않고, 그 밖은 최근 FD.CAP 개만.
+FD.CAP = 60
+function FD.st(id)
+  if type(db.qstate) ~= "table" then db.qstate = {} end
+  local q = db.qstate[id]
+  if type(q) ~= "table" then q = {}; db.qstate[id] = q end
+  if type(q.f) ~= "table" then q.f = {} end
+  q.s = tonumber(q.s) or 0
+  q.t = nowT()
+  return q
+end
+function FD.pos(id)
+  local q = id and db and type(db.qstate) == "table" and db.qstate[id]
+  return (type(q) == "table" and tonumber(q.s)) or 0
+end
+function FD.prune()
+  local keep = {}
+  for id, q in pairs(db.qstate) do
+    if id ~= current and (type(q) ~= "table" or (not next(type(q.f) == "table" and q.f or {}) and (tonumber(q.s) or 0) == 0)) then
+      db.qstate[id] = nil
+    elseif id ~= current then keep[#keep + 1] = id end
+  end
+  if #keep > FD.CAP then
+    table.sort(keep, function(a, b) return (tonumber(db.qstate[a].t) or 0) < (tonumber(db.qstate[b].t) or 0) end)
+    for i = 1, #keep - FD.CAP do db.qstate[keep[i]] = nil end
+  end
+end
+-- 지금 카드(current)의 펼침 표를 db.fold 에 연결. 퀘스트가 바뀌었으면 떠나는 퀘스트의 펼침을 남기고 새 퀘스트의 것을 꺼냄(스크롤은 applyScroll 이 늘 남김).
+-- 같은 퀘스트면 연결만 다시(fold none · 돌려 열기가 db.fold 를 새 표로 바꾸므로). render(카드 화면) · FD.toggle · /qcue fold 에서 부름.
+function FD.sync()
+  if not db or not current then return end
+  if type(db.fold) ~= "table" then db.fold = {} end
+  if current == FD.cur then FD.st(current).f = db.fold; return end
+  if FD.cur then FD.st(FD.cur).f = db.fold end
+  FD.cur = current
+  db.fold = FD.st(current).f
+  FD.prune()
 end
 function setHeight(h)
   h = max(120, min(3000, floor((tonumber(h) or DEF.height) + 0.5)))
@@ -2539,6 +2639,7 @@ local function onLoaded()
   if type(db.mainDone) ~= "table" then db.mainDone = {} end
   if type(db.zscroll) ~= "table" then db.zscroll = {} end
   if type(db.fold) ~= "table" then db.fold = {} end
+  if type(db.qstate) ~= "table" then db.qstate = {} end   -- 0.3.3 퀘스트별 펼침 · 스크롤
   if type(db.fade) ~= "number" then db.fade = 40 end
   -- 퀘스트 로그 선택: 보호 안 된 전역 함수의 post-hook 만 (hooksecurefunc)
   if hooksecurefunc then
@@ -2643,6 +2744,7 @@ SlashCmdList["QCUE"] = function(msg)
     local arg = (cmd == "fold") and rest:lower() or cmd
     build()
     if view ~= "card" then backToCard() end
+    FD.sync()
     if arg == "all" then for _, f in ipairs(FD.list) do db.fold[f.key] = true end; render()
     elseif arg == "none" or arg == "close" then db.fold = {}; render()
     elseif arg == "words" or arg == "preps" or arg == "sents" then FD.toggle(arg)
