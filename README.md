@@ -17,5 +17,10 @@ WowUp → Get Addons → Install from URL → `https://github.com/Jinhyuk772/Que
 - `/qcue scroll up` · `/qcue scroll down` : 긴 카드 넘기기
 - `/qcue move` : 카드 위치 옮기기
 
+## 스크린샷
+- 스크린샷을 찍으면 그 한 장에서만 카드가 빠졌다가 바로 돌아옵니다 (따로 켤 것 없음). 끄기/켜기: `/qcue photo auto off` · `/qcue photo auto on`
+- 여러 장 찍을 때: 카드 머리줄의 `사진` 버튼 또는 `/qcue photo` → 카드가 숨고, 마지막 스크린샷 5초 뒤 돌아옵니다. 시간 바꾸기: `/qcue photo 10` (0 = 저절로 안 돌아옴)
+- 단축키: 게임 메뉴 → 단축키 설정 → QuestCue → `사진 모드: 카드 숨기기 / 보이기`
+
 ## 폴더
 설치하면 `QuestCue` 와 `QuestCue_Study` 두 폴더가 생깁니다. `QuestCue_Study` 는 공부 칸을 처음 열 때만 불러오는 데이터라서 애드온 목록에서 켜 두어야 합니다.

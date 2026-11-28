@@ -1,0 +1,3 @@
+<Bindings>
+  <Binding name="QUESTCUE_PHOTO" header="QUESTCUE">QuestCue_PhotoToggle()</Binding>
+</Bindings>

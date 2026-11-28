@@ -1,4 +1,4 @@
--- QuestCue 0.3.5 (공부 데이터는 QuestCue_Study 에서 처음 열 때 불러옴): 지금 보는 퀘스트의 큐 카드(한국어 읽을 거리 · 단어)를 왼쪽 모니터(Offhand) 패널에 띄운다. 읽기 전용.
+-- QuestCue 0.4.0 (잡담 아래 영어 도우미 = TalkEn.lua · 공부 데이터는 QuestCue_Study 에서 처음 열 때 불러옴): 지금 보는 퀘스트의 큐 카드(한국어 읽을 거리 · 단어)를 왼쪽 모니터(Offhand) 패널에 띄운다. 읽기 전용.
 -- 데이터: Data.lua 의 QuestCueData[id] = {t, lvl, z, g, e, ko, say, talk = {{키워드, 이유}|키워드, ...}, hl = {{이름, n|i|z|m|o}, ...},
 --         main, story, st("\n" 로 이은 사연 문장들), w = {{word, 뜻}, ...}} · QuestCueMeta = {baked, count}
 --         cue = {who, why, bg, pt, q = {영어, 뜻}, pg, re} (11-19 방송 큐카드 표: 수락 누구·왜·사연·포인트·명대사 / 진행 재촉 / 완료 반응) — 카드 화면은 수락·진행·완료 칩 + 세 구역 표
@@ -16,7 +16,7 @@
 --         QuestCueDB.qstate[id] = {f = 펼침 표, s = 스크롤, t = 마지막으로 만진 때} 에 기억(리로드 넘어 유지, 최근 60개). 처음 보는 퀘스트 = 다 접힘 · 맨 위.
 --         그 뒤 어떤 경로로 다시 뜨든(대화 · 수락 · 몬스터 카운트 · 로그 선택 · ◀ ▶ · 목록 · 카드 탭 · 리로드) 그 퀘스트에서 마지막으로 보던 그대로. db.fold = 지금 카드의 펼침 표(FD.sync 가 바꿔 끼움).
 --         예전 '단계(수락 · 진행 · 완료)가 바뀌면 그 구역 머리로' 스크롤은 없앰(0.3.2).
---         여닫기: 머리줄 클릭(마우스) · /qcue fold [words|preps|sents|all|none] (인자 없으면 하나씩 돌려 열기) · /qcue words|preps|sents · /qcue scroll up|down —
+--         여닫기: 머리줄 클릭(마우스) · /qcue fold [words|preps|sents|all|none] (인자 없으면 하나씩 돌려 열기) · /qcue words|preps|sents · /qcue scroll up|down · /qcue s next|prev|first (문장 해석의 현재 문장 마커, /qcue snext · sprev 도) —
 --         컨트롤러는 ConsolePort 매크로로 /qcue 슬래시를 부름. 새 보호 API · 키 바인딩 · 키보드/게임패드 입력 없음. 해당 데이터가 없는 카드는 아무것도 안 그림.
 --
 --         지역 마스터 카드(11-20): Zones.lua 의 QuestCueZones["지역|A"] = {z, f, lvl, at, qa, intro, people, lines, side, mobs, dungeons, places, history, english, extra} —
@@ -318,9 +318,16 @@ FD.list = {
 FD.glab = {v = "동사", n = "명사", a = "형·부"}
 FD.plab = {a = "수락", p = "진행", c = "완료"}
 FD.body = "|cfff2ebd4"
+-- 0.3.9 읽기 쉽게(게임하며 힐끗 볼 때): 영어 = 밝은 흰푸른 · 한국어 = 따뜻한 살구색(들여쓰기) · 메모 = 작고 흐리게 '› ' 표시.
+-- 영단어(보라분홍) · 전치사 조각(주황) · 이름(기존 hl 색)은 서로 다른 색. FontString 에는 밑줄 표시가 없어 색으로 구분.
+FD.en, FD.ko, FD.note = "|cffe9eef7", "|cffe6b980", "|cff8d8678"
+FD.keyc, FD.partc, FD.numc = "|cffe39cff", "|cffffa357", "|cff6f7480"
+FD.phc = {a = {1, 0.82, 0.3}, p = {0.5, 0.78, 1}, c = {0.5, 0.88, 0.5}}   -- PHASES 와 같은 색(막대 · 머리 글자에 흐리게)
+FD.phk = {a = "accept", p = "progress", c = "complete"}
 -- text 안에서 낱말 w 가 '낱말 경계'로 처음 나오는 자리만 ENHI 색(in 이 ring 속 in 에 칠해지지 않게). base = 나머지 글자 색.
-function FD.hi(text, w, base)
+function FD.hi(text, w, base, hcol)
   text = tostring(text or "")
+  hcol = hcol or ENHI
   if type(w) == "string" and w ~= "" then
     local init = 1
     while true do
@@ -329,7 +336,7 @@ function FD.hi(text, w, base)
       local pre = s > 1 and text:sub(s - 1, s - 1) or ""
       local post = e < #text and text:sub(e + 1, e + 1) or ""
       if not pre:match("%a") and not post:match("%a") then
-        return base .. esc(text:sub(1, s - 1)) .. "|r" .. ENHI .. esc(text:sub(s, e)) .. "|r" .. base .. esc(text:sub(e + 1)) .. "|r"
+        return base .. esc(text:sub(1, s - 1)) .. "|r" .. hcol .. esc(text:sub(s, e)) .. "|r" .. base .. esc(text:sub(e + 1)) .. "|r"
       end
       init = e + 1
     end
@@ -349,7 +356,78 @@ function FD.tone(v)
   end
   return txt
 end
-function FD.buildFull(id)
+-- 문장 하나에 칠하기(0.3.9): spans = {이름들, 영단어 꼴들, 전치사들} 순서로 겹치지 않게. 글자 사이는 base 색, 칠한 조각은 자기 색, 전부 |c..|r 짝이 맞음.
+function FD.paint(text, base, spans)
+  local marks = {}
+  local function free(s, e)
+    for _, m in ipairs(marks) do if s <= m[2] and e >= m[1] then return false end end
+    return true
+  end
+  local low = text:lower()
+  for _, grp in ipairs(spans) do
+    table.sort(grp, function(x, y) return #x[1] > #y[1] end)   -- 긴 것부터
+    for _, sp in ipairs(grp) do
+      local w = sp.cs and sp[1] or sp[1]:lower()
+      local hay = sp.cs and text or low
+      local init = 1
+      while w ~= "" do
+        local s, e = hay:find(w, init, true)
+        if not s then break end
+        local pre = s > 1 and text:sub(s - 1, s - 1) or ""
+        local post = e < #text and text:sub(e + 1, e + 1) or ""
+        if not pre:match("[%a%d]") and not post:match("[%a%d]") and free(s, e) then marks[#marks + 1] = {s, e, sp[2]} end
+        init = e + 1
+      end
+    end
+  end
+  table.sort(marks, function(x, y) return x[1] < y[1] end)
+  local out, pos = {}, 1
+  for _, m in ipairs(marks) do
+    if m[1] > pos then out[#out + 1] = base .. esc(text:sub(pos, m[1] - 1)) .. "|r" end
+    out[#out + 1] = m[3] .. esc(text:sub(m[1], m[2])) .. "|r"
+    pos = m[2] + 1
+  end
+  if pos <= #text then out[#out + 1] = base .. esc(text:sub(pos)) .. "|r" end
+  return table.concat(out)
+end
+-- 이 카드의 칠할 조각들: {이름들, 영단어 꼴들, 전치사들}
+function FD.spans(id, v)
+  local names, words, parts = {}, {}, {}
+  local d = data()[id]
+  if type(d) == "table" and type(d.hl) == "table" then
+    for _, h in ipairs(d.hl) do
+      if type(h) == "table" and type(h[1]) == "string" and h[1] ~= "" then names[#names + 1] = {h[1], HLCOL[h[2]] or HLCOL.o, cs = true} end
+    end
+  end
+  if type(v) == "table" then
+    for _, e in ipairs(type(v.w) == "table" and v.w or {}) do
+      if type(e) == "table" and type(e[3]) == "string" and e[3] ~= "" then words[#words + 1] = {e[3], FD.keyc} end
+    end
+    for _, e in ipairs(type(v.p) == "table" and v.p or {}) do   -- 전치사 항목의 전치사(낱말 경계)만 칠함
+      if type(e) == "table" and type(e[4]) == "string" and e[4] ~= "" then parts[#parts + 1] = {e[4], FD.partc} end
+    end
+  end
+  return {names, words, parts}
+end
+-- 문장 해석 목록(필수 칸이 문자열인 것만) — 마커 번호는 이 목록의 자리
+function FD.sentList(id)
+  local sx, out = FD.sdata(id), {}
+  for _, e in ipairs(type(sx) == "table" and sx or {}) do
+    if type(e) == "table" and type(e[2]) == "string" and type(e[3]) == "string" then out[#out + 1] = e end
+  end
+  return out
+end
+-- 지금 마커 자리(저장된 값, 없으면 지금 단계의 첫 문장 · 단계 모르면 1)
+function FD.markOf(id, list, ph)
+  local q = db and type(db.qstate) == "table" and db.qstate[id]
+  local m = type(q) == "table" and tonumber(q.m)
+  if m and #list > 0 then return max(1, min(#list, floor(m))) end
+  if ph then
+    for i, e in ipairs(list) do if FD.phk[e[1]] == ph then return i end end
+  end
+  return 1
+end
+function FD.buildFull(id, ph)
   local out = {}
   local v = FD.vdata(id)
   local vdata_t = v
@@ -360,14 +438,14 @@ function FD.buildFull(id)
     for _, e in ipairs(type(v.w) == "table" and v.w or {}) do
       if type(e) == "table" and type(e[3]) == "string" and type(e[4]) == "string" then
         n = n + 1
-        local head = ENHI .. esc(e[3]) .. "|r"
+        local head = FD.keyc .. esc(e[3]) .. "|r"
         if type(e[2]) == "string" and e[2]:lower() ~= e[3]:lower() then head = head .. DIM .. " (" .. esc(e[2]) .. ")|r" end
         local tagp = ""
         if type(e[6]) == "string" and e[6] ~= "" then tagp = FD.tagc .. "[" .. esc(e[6]) .. "]|r " end   -- 말투 꼬리표(고어 · 문어 ...) 0.3.4
-        local txt = head .. "  " .. tagp .. FD.body .. esc(e[4]) .. "|r"
-        if type(e[7]) == "string" and e[7] ~= "" then txt = txt .. DIM .. "  = " .. esc(e[7]) .. "|r" end
-        if type(e[5]) == "string" and e[5] ~= "" then txt = txt .. "\n" .. FD.hi(e[5], e[3], DIM) end
-        rows[#rows + 1] = {lab = (e[1] ~= lastG) and (FD.glab[e[1]] or "") or "", text = txt, indent = true}
+        local ko = tagp .. FD.ko .. esc(e[4]) .. "|r"
+        if type(e[7]) == "string" and e[7] ~= "" then ko = ko .. DIM .. "  = " .. esc(e[7]) .. "|r" end
+        local note = (type(e[5]) == "string" and e[5] ~= "") and (FD.note .. "› |r" .. FD.hi(e[5], e[3], FD.note, FD.keyc)) or nil
+        rows[#rows + 1] = {lab = (e[1] ~= lastG) and (FD.glab[e[1]] or "") or "", en = head, ko = ko, note = note, indent = true}
         lastG = e[1]
       end
     end
@@ -376,28 +454,28 @@ function FD.buildFull(id)
     for _, e in ipairs(type(v.p) == "table" and v.p or {}) do
       if type(e) == "table" and type(e[1]) == "string" and type(e[2]) == "string" then
         n = n + 1
-        local txt = FD.hi(e[1], e[4], QUOTECOL) .. "\n" .. FD.body .. esc(e[2]) .. "|r"
-        if type(e[3]) == "string" and e[3] ~= "" then txt = txt .. "\n" .. WARM .. esc(e[3]) .. "|r" end
-        rows[#rows + 1] = {lab = "", text = txt}
+        rows[#rows + 1] = {lab = "", en = FD.hi(e[1], e[4], FD.en, FD.partc), ko = FD.ko .. esc(e[2]) .. "|r",
+                           note = (type(e[3]) == "string" and e[3] ~= "") and (FD.note .. "› " .. esc(e[3]) .. "|r") or nil}
       end
     end
     if n > 0 then out[#out + 1] = {key = "preps", name = FD.list[2].name, c = FD.list[2].c, n = n, rows = rows} end
   end
-  local sx = FD.sdata(id)
-  if sx then
-    local rows, n, lastP = {}, 0, nil
+  local list = FD.sentList(id)
+  if #list > 0 then
+    local rows, lastP, num = {}, nil, 0
     local tone = FD.tone(vdata_t)
     if tone then rows[1] = {lab = "말투", text = tone, indent = true} end
-    for _, e in ipairs(sx) do
-      if type(e) == "table" and type(e[2]) == "string" and type(e[3]) == "string" then
-        n = n + 1
-        local txt = QUOTECOL .. esc(e[2]) .. "|r\n" .. FD.body .. esc(e[3]) .. "|r"
-        if type(e[4]) == "string" and e[4] ~= "" then txt = txt .. "\n" .. WARM .. "※ " .. esc(e[4]) .. "|r" end
-        rows[#rows + 1] = {lab = (e[1] ~= lastP) and (FD.plab[e[1]] or "") or "", text = txt, indent = true}
-        lastP = e[1]
-      end
+    local spans = FD.spans(id, vdata_t)
+    local mark = FD.markOf(id, list, ph)
+    for i, e in ipairs(list) do
+      local first = e[1] ~= lastP
+      num = first and 1 or (num + 1)
+      rows[#rows + 1] = {lab = first and (FD.plab[e[1]] or "") or "", en = FD.numc .. num .. "|r " .. FD.paint(e[2], FD.en, spans), ko = FD.ko .. esc(e[3]) .. "|r",
+                         note = (type(e[4]) == "string" and e[4] ~= "") and (FD.note .. "› " .. esc(e[4]) .. "|r") or nil,
+                         indent = true, ph = e[1], sent = i, marked = (i == mark), gap = (first and lastP ~= nil) and 8 or nil}
+      lastP = e[1]
     end
-    if n > 0 then out[#out + 1] = {key = "sents", name = FD.list[3].name, c = FD.list[3].c, n = n, rows = rows} end
+    out[#out + 1] = {key = "sents", name = FD.list[3].name, c = FD.list[3].c, n = #list, rows = rows, mark = mark}
   end
   return out
 end
@@ -426,15 +504,15 @@ function FD.wantOpen(id)
   elseif type(db.qstate) == "table" and type(db.qstate[id]) == "table" then f = db.qstate[id].f end
   return type(f) == "table" and next(f) ~= nil
 end
-function FD.build(id)
-  if FD.loaded() then return FD.buildFull(id) end
+function FD.build(id, ph)
+  if FD.loaded() then return FD.buildFull(id, ph) end
   local ix = FD.idx(id)
   if not ix then
-    if FD.wantOpen(id) and FD.ensure() then return FD.buildFull(id) end
+    if FD.wantOpen(id) and FD.ensure() then return FD.buildFull(id, ph) end
     return {}
   end
   local open = FD.wantOpen(id)
-  if open and FD.ensure() then return FD.buildFull(id) end
+  if open and FD.ensure() then return FD.buildFull(id, ph) end
   local out = {}
   for i, f in ipairs(FD.list) do
     local n = tonumber(ix[i]) or 0
@@ -533,7 +611,7 @@ local function applyWidth()
   if not card then return end
   card:SetWidth(W())
   for _, f in ipairs(card.fsList) do f:SetWidth(W() - PAD * 2) end
-  card.title:SetWidth(max(60, W() - PAD * 2 - 24 - 130))
+  card.title:SetWidth(max(60, W() - PAD * 2 - 24 - 168))   -- 0.3.7: 머리줄 오른쪽 버튼에 '사진' 이 더해져 130 → 168
   card.hdrLine:SetWidth(W() - PAD * 2)
   card.content:SetWidth(W())
 end
@@ -668,9 +746,9 @@ local function build()
   card.title:SetTextColor(1, 0.82, 0)       -- 퀘스트 로그 제목색
   if card.title.SetWordWrap then card.title:SetWordWrap(false) end
   card.title:SetPoint("TOPLEFT", card, "TOPLEFT", PAD + 24, -10)
-  card.title:SetWidth(W() - PAD * 2 - 24 - 130)
+  card.title:SetWidth(max(60, W() - PAD * 2 - 24 - 168))
 
-  card.gear = iconButton(card, 18, "설정: 글자 크기 · 전체 크기 · 투명도 · 정리 대기 · 흐려짐 · 초기화", function() toggleSettings() end)
+  card.gear =iconButton(card, 18, "설정: 글자 크기 · 전체 크기 · 투명도 · 정리 대기 · 흐려짐 · 초기화", function() toggleSettings() end)
   card.gear:SetPoint("TOPRIGHT", card, "TOPRIGHT", -PAD, -7)
   setArt(card.gear.icon, ART.gear, 0.8, 0.8, 0.8, 0.9)
   card.pin = iconButton(card, 18, function()
@@ -685,6 +763,11 @@ local function build()
     SlashCmdList["QCUE"]("capture")
   end)
   card.capBtn:SetPoint("TOPRIGHT", card, "TOPRIGHT", -PAD - 92, -7)
+  -- 0.3.7 (11-25 사용자): 스크린샷에 카드가 잡히고 구도를 가림 → 사진 모드 버튼 (돌아오는 길은 showCard 위 PH 설명)
+  card.photoBtn = textButton(card, 36, 18, "사진", "사진 모드: 카드를 완전히 숨깁니다. 스크린샷(Print Screen)을 찍으면 5초 뒤 저절로 돌아옵니다 — 바로 돌아오기: 단축키(키 설정 → AddOns → QuestCue) 또는 /qcue photo", function()
+    SlashCmdList["QCUE"]("photo")
+  end)
+  card.photoBtn:SetPoint("TOPRIGHT", card, "TOPRIGHT", -PAD - 130, -7)
   -- 지운 키워드 되살리기 버튼(11-18 사용자 요청). 지운 게 있을 때만 보임: 왼쪽 클릭 = 마지막 것 하나, 오른쪽 클릭 = 전부.
   card.undoBtn = textButton(card, 52, 18, "복구", "지운 키워드 되살리기 — 왼쪽 클릭: 마지막에 지운 것 하나 · 오른쪽 클릭: 지운 것 전부", function(_, btn)
     if btn == "RightButton" then
@@ -952,11 +1035,11 @@ end
 local function talkList(d)
   local tl = {}
   if type(d) == "table" and type(d.talk) == "table" then
-    for _, x in ipairs(d.talk) do
+    for i, x in ipairs(d.talk) do
       local k, r
       if type(x) == "table" then k, r = x[1], x[2] else k = x end
       if k ~= nil and tostring(k) ~= "" then
-        tl[#tl + 1] = {k = tostring(k), r = (r ~= nil and tostring(r) ~= "") and tostring(r) or nil}
+        tl[#tl + 1] = {k = tostring(k), r = (r ~= nil and tostring(r) ~= "") and tostring(r) or nil, i = i}
       end
     end
   end
@@ -1086,6 +1169,7 @@ local function tokBtn(i)
   b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
   b:SetScript("OnClick", function(self, btn)
     if self.fold then FD.toggle(self.fold)
+    elseif self.sent then FD.setMark(self.sent)
     elseif btn == "RightButton" then undoLast()
     elseif self.jump then zoneJump(self.jump)
     elseif self.kw then useKeyword(self.kw)
@@ -1146,6 +1230,21 @@ local function getRow(i)
   card.rows[i] = r
   return r
 end
+-- 0.3.9 짝 행(영어 · 한국어 · 메모 세 줄 + 왼쪽 막대): 처음 쓸 때만 만듦. 새 프레임 없음 — content 위의 글자 · 사각형.
+local function pairParts(r)
+  if r.ko then return end
+  r.ko = card.content:CreateFontString(nil, "OVERLAY")
+  r.ko:SetFontObject(fonts.mid)
+  r.note = card.content:CreateFontString(nil, "OVERLAY")
+  r.note:SetFontObject(fonts.small)
+  for _, f in ipairs({r.ko, r.note}) do
+    f:SetJustifyH("LEFT"); f:SetJustifyV("TOP")
+    if f.SetWordWrap then f:SetWordWrap(true) end
+    if f.SetNonSpaceWrap then f:SetNonSpaceWrap(true) end
+    if f.SetSpacing then f:SetSpacing(3) end
+  end
+  r.bar = card.content:CreateTexture(nil, "ARTWORK")
+end
 local function getHead(i)
   local h = card.heads[i]
   if h then return h end
@@ -1163,7 +1262,7 @@ local function getLine(i)
   return l
 end
 local function hideCue()
-  for _, r in ipairs(card.rows) do r.used = false; r.bg:Hide(); r.lab:Hide(); r.val:Hide() end
+  for _, r in ipairs(card.rows) do r.used = false; r.bg:Hide(); r.lab:Hide(); r.val:Hide(); if r.ko then r.ko:Hide(); r.note:Hide(); r.bar:Hide() end end
   for _, h in ipairs(card.heads) do h.used = false; h.bg:Hide(); h.fs:Hide() end
   for _, l in ipairs(card.lines) do l:Hide() end
   for _, c in ipairs(card.chips) do c.active = false; c.bg:Hide(); c.fs:Hide() end
@@ -1444,7 +1543,23 @@ function render()
     local tl = talkList(d)
     if #tl > 0 then
       local lines = {}
-      for _, e in ipairs(tl) do lines[#lines + 1] = YELLOW .. esc(e.k) .. "|r" .. (e.r and (" " .. WARM .. esc(e.r) .. "|r") or "") end
+      -- 0.4.0: for English streams - when TalkEn.lua has a helper for this chit-chat line, three lines right under it (opener / question for chat / three words)
+      local ten = type(QuestCueTalkEn) == "table" and QuestCueTalkEn[id]
+      for _, e in ipairs(tl) do
+        lines[#lines + 1] = YELLOW .. esc(e.k) .. "|r" .. (e.r and (" " .. WARM .. esc(e.r) .. "|r") or "")
+        local x = type(ten) == "table" and ten[e.i]
+        if type(x) == "table" then
+          if x.o and x.o ~= "" then lines[#lines + 1] = "  " .. QUOTECOL .. esc(x.o) .. "|r" end
+          if x.ok and x.ok ~= "" then lines[#lines + 1] = "    " .. WARM .. esc(x.ok) .. "|r" end
+          if x.q and x.q ~= "" then lines[#lines + 1] = "  " .. ENHI .. esc(x.q) .. "|r" end
+          if x.qk and x.qk ~= "" then lines[#lines + 1] = "    " .. WARM .. esc(x.qk) .. "|r" end
+          if type(x.w) == "table" then
+            local ws = {}
+            for _, w in ipairs(x.w) do ws[#ws + 1] = QUOTECOL .. esc(w[1]) .. "|r " .. WARM .. esc(w[2]) .. "|r" end
+            if #ws > 0 then lines[#lines + 1] = "  " .. table.concat(ws, WARM .. " / |r") end
+          end
+        end
+      end
       talkh, talk = "잡담", table.concat(lines, "\n")
     end
     -- 단계: 완료 = 목표를 다 채웠거나 반납 창(doneCtx) / 진행 = 로그에 있고 아직 미완 / 수락 = 그 밖(제안 창 · 로그에 없음).
@@ -1454,7 +1569,8 @@ function render()
     local ctxDone = (doneCtx == id)
     if ctxDone and lastDialogEv == "QUEST_PROGRESS" and inQ and not comp then ctxDone = false end
     phase = (comp or ctxDone) and "complete" or (inQ and "progress" or "accept")
-    folds = FD.build(id)
+    FD.phase = phase
+    folds = FD.build(id, phase)
     local function row(sec, lab, text, kind)
       if type(text) == "string" and text ~= "" then secs[sec][#secs[sec] + 1] = {lab = lab, text = text, kind = kind} end
     end
@@ -1685,7 +1801,7 @@ function render()
       b.ry = ry
       b:ClearAllPoints(); b:SetPoint("TOPLEFT", content, "TOPLEFT", PAD + x, ry)
       b:SetSize(w, LH)
-      b.fold = nil
+      b.fold, b.sent = nil, nil
       b.kw, b.row, b.faded, b.qid, b.reason, b.qtitle, b.jump = tk.kw, rowNo, tk.faded, tk.qid, tk.reason, tk.qtitle, tk.jump
       b.clickable, b.used = (tk.kw ~= nil or tk.qid ~= nil or tk.jump ~= nil), true   -- 키워드 · 목록 줄만 클릭을 먹음 (보이는 영역 밖이면 applyScroll 이 끔)
       b:Show()
@@ -1753,6 +1869,7 @@ function render()
       local LW = floor(sz * 3 + 10)       -- 표 왼쪽 칸(이름) 너비: 한글 3글자
       local VX = PAD + LW + 6             -- 표 오른쪽 칸(값) 시작 x
       local nrow, nhead, nline = 0, 0, 0
+      card.markTop, card.markBot = nil, nil
       local secTop, firstSec = {}, nil
       -- 구역 하나 그리기: 머리 + 행들. key/name/col 은 구역(단계 · 인물 · 영어), a 는 투명도, free 는 옛 카드의 본문(ko) 통째.
       local function drawSection(key, name, col, list, a, free, fold, foldN)
@@ -1784,7 +1901,7 @@ function render()
           fb.fs:SetText("")
           fb:ClearAllPoints(); fb:SetPoint("TOPLEFT", content, "TOPLEFT", PAD - 4, y)
           fb:SetSize(TW + 8, hh + 4)
-          fb.ry, fb.fold, fb.kw, fb.qid, fb.jump, fb.reason, fb.qtitle = y, key, nil, nil, nil, nil, nil
+          fb.ry, fb.fold, fb.sent, fb.kw, fb.qid, fb.jump, fb.reason, fb.qtitle = y, key, nil, nil, nil, nil, nil, nil
           fb.clickable, fb.used, fb.faded, fb.row = true, true, false, 0   -- row 0: 키워드 줄 번호(1..)와 안 겹침
           fb:Show()
         end
@@ -1794,9 +1911,56 @@ function render()
           card.ko:SetAlpha(a)
           put(card.ko, 8)
         end
+        local anyMark = false
+        for _, r in ipairs(list) do if r.marked then anyMark = true end end
         for k, r in ipairs(list) do
           nrow = nrow + 1
           local rw = getRow(nrow)
+          rw.used, rw.sec, rw.label = true, key, r.lab
+          if r.en then   -- 0.3.9 짝 행: 영어 / (들여쓴) 한국어 / 작은 메모, 문장 행은 단계 막대 · 현재 문장 마커
+            pairParts(rw)
+            if r.gap then y = y - r.gap end   -- 단계가 바뀔 때 조금 더 띄움
+            local lab2 = r.lab ~= "" or r.indent
+            local vw = lab2 and (TW - LW - 6) or TW
+            local pc = r.ph and FD.phc[r.ph]
+            rw.lab:SetText(r.lab); rw.lab:SetWidth(LW); rw.lab:SetAlpha(a)
+            if pc then rw.lab:SetTextColor(pc[1], pc[2], pc[3]) else rw.lab:SetTextColor(ROWLAB[1], ROWLAB[2], ROWLAB[3]) end
+            local dimA = (anyMark and not r.marked) and 0.8 or 1
+            rw.val:SetTextColor(BODY[1], BODY[2], BODY[3]); rw.val:SetAlpha(a * dimA); rw.val:SetWidth(vw); rw.val:SetText(r.en)
+            rw.ko:SetTextColor(BODY[1], BODY[2], BODY[3]); rw.ko:SetAlpha(a * dimA); rw.ko:SetWidth(vw - 10); rw.ko:SetText(r.ko or "")
+            rw.note:SetTextColor(BODY[1], BODY[2], BODY[3]); rw.note:SetAlpha(a * dimA); rw.note:SetWidth(vw - 10); rw.note:SetText(r.note or "")
+            local vh = (rw.val.GetStringHeight and rw.val:GetStringHeight()) or 14
+            local kh = (r.ko and r.ko ~= "" and rw.ko.GetStringHeight and rw.ko:GetStringHeight()) or 0
+            local nh = (r.note and r.note ~= "" and rw.note.GetStringHeight and rw.note:GetStringHeight()) or 0
+            local lh = lab2 and ((rw.lab.GetStringHeight and rw.lab:GetStringHeight()) or 12) or 0
+            local rh = max(vh + kh + nh + 2, lh) + 9   -- 쌍 안쪽은 촘촘, 쌍 사이는 넉넉
+            rw.bg:ClearAllPoints(); rw.bg:SetPoint("TOPLEFT", content, "TOPLEFT", PAD - 4, y); rw.bg:SetSize(TW + 8, rh)
+            if r.marked then rw.bg:SetColorTexture(1, 0.9, 0.5, 0.17); rw.bg:Show()
+            elseif k % 2 == 1 then rw.bg:SetColorTexture(1, 0.95, 0.8, 0.05 * a); rw.bg:Show() else rw.bg:Hide() end
+            rw.bar:ClearAllPoints(); rw.bar:SetPoint("TOPLEFT", content, "TOPLEFT", PAD - 4, y); rw.bar:SetSize(r.marked and 4 or 2, rh)
+            if r.marked then rw.bar:SetColorTexture(1, 0.86, 0.3, 1); rw.bar:Show()
+            elseif pc then rw.bar:SetColorTexture(pc[1], pc[2], pc[3], 0.55); rw.bar:Show() else rw.bar:Hide() end
+            rw.lab:ClearAllPoints(); rw.lab:SetPoint("TOPLEFT", content, "TOPLEFT", PAD + 3, y - 3)
+            rw.val:ClearAllPoints(); rw.val:SetPoint("TOPLEFT", content, "TOPLEFT", lab2 and VX or PAD, y - 3)
+            rw.ko:ClearAllPoints(); rw.ko:SetPoint("TOPLEFT", content, "TOPLEFT", (lab2 and VX or PAD) + 10, y - 3 - vh - 1)
+            rw.note:ClearAllPoints(); rw.note:SetPoint("TOPLEFT", content, "TOPLEFT", (lab2 and VX or PAD) + 10, y - 3 - vh - 1 - kh)
+            if lab2 then rw.lab:Show() else rw.lab:Hide() end
+            rw.val:Show()
+            if r.ko and r.ko ~= "" then rw.ko:Show() else rw.ko:Hide() end
+            if r.note and r.note ~= "" then rw.note:Show() else rw.note:Hide() end
+            if r.sent then   -- 문장 행 전체가 클릭 영역(토큰 버튼 풀): 클릭 = 현재 문장 표시
+              ti = ti + 1
+              local fb = tokBtn(ti)
+              fb.fs:SetText("")
+              fb:ClearAllPoints(); fb:SetPoint("TOPLEFT", content, "TOPLEFT", PAD - 4, y)
+              fb:SetSize(TW + 8, rh)
+              fb.ry, fb.fold, fb.sent, fb.kw, fb.qid, fb.jump, fb.reason, fb.qtitle = y, nil, r.sent, nil, nil, nil, nil, nil
+              fb.clickable, fb.used, fb.faded, fb.row = true, true, false, 0
+              fb:Show()
+            end
+            if r.marked then card.markTop, card.markBot = -y, -y + rh end
+            y = y - rh
+          else
           rw.used, rw.sec, rw.label = true, key, r.lab
           local labeled = r.lab ~= "" or r.indent
           rw.lab:SetText(r.lab); rw.lab:SetTextColor(ROWLAB[1], ROWLAB[2], ROWLAB[3]); rw.lab:SetAlpha(a); rw.lab:SetWidth(LW)
@@ -1813,6 +1977,7 @@ function render()
           if labeled then rw.lab:Show() else rw.lab:Hide() end
           rw.val:Show()
           y = y - rh
+          end
         end
         y = y - 8
       end
@@ -1831,7 +1996,7 @@ function render()
           total = total + fb.fw + 6
           cells[#cells + 1] = fb
           fb.kw, fb.qid, fb.jump, fb.reason, fb.qtitle, fb.faded = nil, nil, nil, nil, nil, false
-          fb.fold, fb.clickable, fb.used, fb.row = f.key, true, true, 0   -- row 0: 키워드 줄 번호(1..)와 안 겹침
+          fb.fold, fb.sent, fb.clickable, fb.used, fb.row = f.key, nil, true, true, 0   -- row 0: 키워드 줄 번호(1..)와 안 겹침
         end
         local oneRow = total - 6 <= TW
         local x = 0
@@ -1950,6 +2115,44 @@ function FD.toggle(key, want)
     if want and view == "card" then scrollOff = 0; applyScroll() end   -- 접이 구역은 맨 위 — 머리줄 줄이 보이게 처음으로
   end
 end
+-- 0.3.9 현재 문장 마커(문장 해석 접이): 퀘스트별로 QuestCueDB.qstate[id].m 에 저장 · 다시 뜨면 복원. 저장 안 했으면 지금 단계의 첫 문장(단계 모르면 1).
+-- 움직이면 그 문장이 보이게만 스크롤(OnUpdate 없음 — 명령 · 클릭 때 한 번).
+function FD.reveal()
+  if not card or view ~= "card" or not card.markTop then return end
+  local Vh = viewH()
+  local top, bot = card.markTop, card.markBot
+  if bot - top + 12 >= Vh or top - 6 < scrollOff then scrollOff = max(0, top - 6)
+  elseif bot + 6 > scrollOff + Vh then scrollOff = max(0, bot + 6 - Vh) end
+  applyScroll()
+end
+function FD.setMark(i)
+  if not db or not current or not FD.loaded() then return end
+  FD.sync()
+  local list = FD.sentList(current)
+  if #list == 0 then return end
+  FD.st(current).m = max(1, min(#list, floor(tonumber(i) or 1)))
+  render()
+  FD.reveal()
+end
+-- arg: next | prev | first(저장된 자리 지우고 단계 첫 문장으로). 접혀 있으면 펴기만(마커는 그대로 보임).
+function FD.markMove(arg)
+  if not db or not current or not FD.ensure() then return end
+  FD.sync()
+  local list = FD.sentList(current)
+  if #list == 0 then cprint("이 퀘스트는 문장 해석이 없습니다"); return end
+  local fresh = not db.fold.sents
+  if fresh then db.fold.sents = true end
+  local cur = FD.markOf(current, list, FD.phase)
+  local q = FD.st(current)
+  if arg == "first" then q.m = nil
+  elseif not fresh then
+    if arg == "next" then q.m = min(#list, cur + 1)
+    elseif arg == "prev" then q.m = max(1, cur - 1)
+    else q.m = cur end
+  end
+  render()
+  FD.reveal()
+end
 -- 0.3.3 퀘스트별 마지막 상태: QuestCueDB.qstate[id] = {f = 펼침 표, s = 스크롤(px), t = 마지막으로 만진 때}.
 -- 기본(다 접힘 · 맨 위)은 적어 두지 않고, 그 밖은 최근 FD.CAP 개만.
 FD.CAP = 60
@@ -1969,7 +2172,7 @@ end
 function FD.prune()
   local keep = {}
   for id, q in pairs(db.qstate) do
-    if id ~= current and (type(q) ~= "table" or (not next(type(q.f) == "table" and q.f or {}) and (tonumber(q.s) or 0) == 0)) then
+    if id ~= current and (type(q) ~= "table" or (not next(type(q.f) == "table" and q.f or {}) and (tonumber(q.s) or 0) == 0 and q.m == nil)) then
       db.qstate[id] = nil
     elseif id ~= current then keep[#keep + 1] = id end
   end
@@ -2010,14 +2213,53 @@ function setWidth(w)
   render()
 end
 
+-- 0.3.7 사진 모드 (PH, 저장 안 함 → /reload 하면 카드가 돌아옴). 켜져 있는 동안은 퀘스트 이벤트가 와도 카드를 다시 띄우지 않음.
+-- 돌아오기: 스크린샷을 찍고 db.photoDelay 초(기본 5, 여러 장이면 마지막 장 기준) 뒤 자동 · 단축키 QUESTCUE_PHOTO(Bindings.xml)
+-- · /qcue photo · /qcue show. 버튼 없이 찍어도 Screenshot() 직후 그 한 장 동안만 카드를 뺌(SCREENSHOT_SUCCEEDED/FAILED 에 되돌림, db.shotHide).
+local PH = {token = 0}
 local function showCard()
-  if not db or db.hidden then return end
+  if not db or db.hidden or PH.on then return end
   build()
   applyPosition()
   render()
   card:Show()
   if view == "digest" then startFade() end
 end
+function PH.set(on)
+  PH.on = on and true or nil
+  PH.token = PH.token + 1
+  if PH.on then
+    PH.shot = nil
+    if card then card:Hide() end
+    hideTip()
+    local d = (db and db.photoDelay) or 5
+    cprint(d > 0 and ("사진 모드: 카드 숨김 — 스크린샷 찍고 " .. d .. "초 뒤 돌아옴 · 바로: 단축키 또는 /qcue photo") or "사진 모드: 카드 숨김 — 돌아오기: 단축키 또는 /qcue photo")
+  else
+    showCard()
+  end
+end
+function PH.shotStart()   -- Screenshot() 의 post-hook: 찍히기 직전 프레임에서 카드를 뺌
+  if PH.on or PH.shot or not card or not card:IsShown() or (db and db.shotHide == false) then return end
+  PH.shot = true
+  card:Hide()
+  C_Timer.After(3, function() PH.shotEnd() end)   -- 결과 이벤트가 안 와도 3초 뒤 되돌림
+end
+function PH.shotEnd()
+  if not PH.shot then return end
+  PH.shot = nil
+  if card and not PH.on and db and not db.hidden then card:Show() end
+end
+function PH.afterShot()
+  PH.shotEnd()
+  local d = (db and db.photoDelay) or 5
+  if not PH.on or d <= 0 then return end
+  PH.token = PH.token + 1
+  local mine = PH.token
+  C_Timer.After(d, function() if mine == PH.token and PH.on then PH.set(false) end end)
+end
+BINDING_HEADER_QUESTCUE = "QuestCue"
+BINDING_NAME_QUESTCUE_PHOTO = "사진 모드: 카드 숨기기 / 보이기"
+function QuestCue_PhotoToggle() if db then PH.set(not PH.on) end end
 
 function showZone(name)
   if not db then return false end
@@ -2346,6 +2588,7 @@ end
 local function trim(v) return (v:gsub("^%s+", ""):gsub("%s+$", "")) end
 local function str(f)
   local ok, v = pcall(f)
+  if issecretvalue and issecretvalue(v) then return end   -- 0.3.8: 전투 중 비밀 값(NPC 이름 등)은 다루지 않음
   if ok and type(v) == "string" then v = trim(v); if v ~= "" then return v end end
 end
 local function seenPut(id, f)
@@ -2512,6 +2755,8 @@ end
 handlers.PLAYER_TARGET_CHANGED = function()
   if not db then return end
   local name = UnitName and UnitName("target")
+  -- 0.3.8 (11-25 게임 확인): Forever 는 전투 중 대상 이름이 비밀 값(secret string) — 비교만 해도 오류라 건너뜀
+  if issecretvalue and issecretvalue(name) then return end
   if type(name) ~= "string" or name == "" then return end
   if UnitIsPlayer and UnitIsPlayer("target") then return end
   if (clock() - lastDialogAt) < QUIET then return end   -- 방금 연 대화가 있으면 덮어쓰지 않음
@@ -2536,12 +2781,13 @@ end
 -- UIParent:Hide()(Alt+Z)는 못 막음(자식이라 같이 숨겨짐 — Offhand 가 관리하는 프레임이라 재부모 안 함).
 local mapHooked = {}
 local mapRetry = false
-local function mapFrames() return { _G.WorldMapFrame, _G.QuestLogFrame } end   -- Forever = WorldMapFrame(Offhand IsForeverWorldMap), QuestLogFrame 은 TBC 계열 로그가 따로 있을 때만
+-- 0.3.6 (11-25): Kerzo Classic Quest Log 창(KerzosQuestLog)도 같이 남김 — 애드온이 없으면 nil 이라 건너뜀.
+local function mapFrames() return { _G.WorldMapFrame, _G.QuestLogFrame, _G.KerzosQuestLog } end   -- Forever = WorldMapFrame(Offhand IsForeverWorldMap), QuestLogFrame 은 TBC 계열 로그가 따로 있을 때만
 local function applyMapKeep()
   if not db then return end
   if InCombatLockdown and InCombatLockdown() then mapRetry = true; return end   -- 전투 중엔 건드리지 않고 PLAYER_REGEN_ENABLED 에서 재시도
   local on = db.mapkeep ~= false
-  for i = 1, 2 do
+  for i = 1, 3 do
     local f = mapFrames()[i]
     if f and f.SetIgnoreParentAlpha then
       pcall(f.SetIgnoreParentAlpha, f, on)
@@ -2604,6 +2850,8 @@ handlers.ZONE_CHANGED_NEW_AREA = function()
   if k and k ~= zoneKey then zoneKey = k; if view == "zone" and card and card:IsShown() then render() end end
 end
 handlers.DISPLAY_SIZE_CHANGED = handlers.UI_SCALE_CHANGED
+handlers.SCREENSHOT_SUCCEEDED = function() PH.afterShot() end
+handlers.SCREENSHOT_FAILED = handlers.SCREENSHOT_SUCCEEDED
 
 local function onLoaded()
   if db then return end
@@ -2649,6 +2897,7 @@ local function onLoaded()
     if C_QuestLog and C_QuestLog.SetSelectedQuest then
       pcall(hooksecurefunc, C_QuestLog, "SetSelectedQuest", function(id) if capturing then return end; pcall(function() onLogSelect(id) end) end)
     end
+    if _G.Screenshot then pcall(hooksecurefunc, "Screenshot", function() pcall(PH.shotStart) end) end   -- 0.3.7 사진 모드
   end
 end
 
@@ -2698,7 +2947,19 @@ SlashCmdList["QCUE"] = function(msg)
     build(); applyLocks()
     cprint(db.locked and "손잡이 잠금(숨김)" or "손잡이 풀림")
   elseif cmd == "hide" then db.hidden = true; if card then card:Hide() end
-  elseif cmd == "show" then db.hidden = false; showCard()
+  elseif cmd == "show" then db.hidden = false; PH.set(false)
+  elseif cmd == "photo" then
+    local a, b = rest:lower():match("^(%S*)%s*(%S*)$")
+    local n = tonumber(a)
+    if n then
+      db.photoDelay = max(0, min(120, floor(n + 0.5)))
+      cprint(db.photoDelay > 0 and ("사진 모드: 스크린샷 찍고 " .. db.photoDelay .. "초 뒤 카드가 돌아옴") or "사진 모드: 저절로 안 돌아옴 (단축키 또는 /qcue photo)")
+    elseif a == "auto" then
+      db.shotHide = (b == "on" or (b ~= "off" and db.shotHide == false))
+      cprint("버튼 없이 찍을 때도 그 한 장에서 카드 빼기 " .. (db.shotHide and "켬" or "끔"))
+    else
+      PH.set(not PH.on)
+    end
   elseif cmd == "id" then
     local n = tonumber(rest)
     if not n then cprint("/qcue id <퀘스트 번호>"); return end
@@ -2755,6 +3016,11 @@ SlashCmdList["QCUE"] = function(msg)
       local nxt = FD.list[(cur or 0) + 1]
       if nxt then FD.toggle(nxt.key, true) else render() end
     end
+  elseif cmd == "s" or cmd == "snext" or cmd == "sprev" then   -- 0.3.9 현재 문장 마커 (/qcue next · prev 는 퀘스트 기록 이동이라 s 로)
+    local arg = (cmd == "snext") and "next" or (cmd == "sprev" and "prev" or rest:lower())
+    build()
+    if view ~= "card" then backToCard() end
+    FD.markMove(arg)
   elseif cmd == "scroll" then
     local dir, n = rest:match("^(%S*)%s*(%S*)$")
     local k = tonumber(n) or 0.8
@@ -2799,7 +3065,8 @@ SlashCmdList["QCUE"] = function(msg)
     for _ in pairs(type(db.seen) == "table" and db.seen or {}) do ns = ns + 1 end
     cprint("월드맵 유지(mapkeep) " .. (db.mapkeep ~= false and "켬" or "끔") .. " · 키워드만 보기 " .. (db.keyonly and "켬" or "끔") .. " · 정리 줄 " .. #digestIds() .. "개 · 잡은 원문 " .. ns .. "개")
     cprint(("view %s · 라운드 %d개 · fade %s분 · 쓴 키워드 %d개"):format(view, #db.round, tostring(db.fade), #db.used))
+    cprint(("사진 모드 %s · 스크린샷 뒤 %s초 · 찍을 때 카드 빼기 %s"):format(PH.on and "켬" or "끔", tostring(db.photoDelay or 5), db.shotHide == false and "끔" or "켬"))
   else
-    cprint("/qcue move | scale <0.5-3> | hide | show | id <n> | prev | next | digest | list | card | round [clear] | fade <분> | used [글자] | undo | width <260-1600> | height <120-3000> | font <0.6-2.5|+|-> | reset | lock | unlock | keyonly on|off | mapkeep on|off | seen | list | zone [지역] | fold [words|preps|sents|all|none] | scroll up|down | status")
+    cprint("/qcue move | scale <0.5-3> | hide | show | photo [초 | auto on|off] | id <n> | prev | next | digest | list | card | round [clear] | fade <분> | used [글자] | undo | width <260-1600> | height <120-3000> | font <0.6-2.5|+|-> | reset | lock | unlock | keyonly on|off | mapkeep on|off | seen | list | zone [지역] | fold [words|preps|sents|all|none] | scroll up|down | status")
   end
 end
