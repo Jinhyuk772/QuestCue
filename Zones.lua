@@ -3493,8 +3493,8 @@ QuestCueZones = {
           "Northfold Manor",
           "Stromgarde Badges",
           "The Riverglades Report",
-          "Wanted! Marez Cowl",
-          "Wanted! Otto and Falconcrest",
+          "WANTED: Marez Cowl",
+          "WANTED: Otto and Falconcrest",
         },
         role = "의뢰인",
         side = "Alliance",
@@ -3607,9 +3607,9 @@ QuestCueZones = {
         quests = {
           "Northfold Manor",
           "Stromgarde Badges",
-          "Wanted! Marez Cowl",
+          "WANTED: Marez Cowl",
           "Ground to Keep",
-          "Wanted! Otto and Falconcrest",
+          "WANTED: Otto and Falconcrest",
         },
         role = "적 세력",
         side = "",
@@ -3714,12 +3714,12 @@ QuestCueZones = {
           {
             id = 684,
             line = "현상금이 걸린 Marez Cowl 처치를 Captain Nials가 의뢰함",
-            q = "Wanted! Marez Cowl",
+            q = "WANTED: Marez Cowl",
           },
           {
             id = 685,
             line = "Stromgarde Militia가 Falconcrest와 경호원 Otto에게 현상금을 걸었음",
-            q = "Wanted! Otto and Falconcrest",
+            q = "WANTED: Otto and Falconcrest",
           },
         },
         place = "Wanted Board",
@@ -28475,7 +28475,7 @@ QuestCueZones = {
         id = 96392,
         ko = "바퀴벌레처럼 많고 하늘에서 보이는 것만도 이 정도라고 함",
         p = "Thick as cockroaches they are, and that's just the ones we can see from the sky.",
-        q = "Earthseer Farsen",
+        q = "Farsen's Watch",
       },
       {
         b = {
@@ -29181,7 +29181,7 @@ QuestCueZones = {
           {
             id = 96392,
             line = "Farsen에게 farsight 빌려 Dark Iron 관측",
-            q = "Earthseer Farsen",
+            q = "Farsen's Watch",
           },
           {
             id = 96390,
@@ -29831,7 +29831,7 @@ QuestCueZones = {
         n = "Earthseer Farsen",
         quests = {
           "Nip 'Em in the Bud",
-          "Earthseer Farsen",
+          "Farsen's Watch",
           "Old Ironforge Incursion",
           "A Visitor to Dun Morogh",
           "Underground Map",
@@ -29896,7 +29896,7 @@ QuestCueZones = {
       {
         n = "Alamar Grimm",
         quests = {
-          "Alamar Grimm",
+          "Stolen Power",
           "Beginnings",
           "Tainted Memorandum",
         },
@@ -29908,7 +29908,7 @@ QuestCueZones = {
       {
         n = "Branstock Khalder",
         quests = {
-          "Branstock Khalder",
+          "Meditation on the Light",
           "In Favor of the Light",
           "Hallowed Rune",
           "Hallowed Memorandum",
@@ -30040,7 +30040,7 @@ QuestCueZones = {
           "Simple Memorandum",
           "The Tome of Divinity",
           "Nip 'Em in the Bud",
-          "Earthseer Farsen",
+          "Farsen's Watch",
           "Underground Map",
           "Old Ironforge Incursion",
           "The Treaty of Understanding",
@@ -30056,7 +30056,7 @@ QuestCueZones = {
         quests = {
           "The Lost Rune",
           "The Lost Rune",
-          "Bromos Grummner",
+          "Relics of the Light",
           "Thrice Stolen",
           "Thrice Stolen",
           "Trek Through the Caves",
@@ -30131,7 +30131,7 @@ QuestCueZones = {
           {
             id = 77666,
             line = "Grimm 룬 회수 후 Alamar에게 복귀, 능력 습득",
-            q = "Alamar Grimm",
+            q = "Stolen Power",
           },
           {
             id = 1599,
@@ -30146,7 +30146,7 @@ QuestCueZones = {
           {
             id = 77661,
             line = "Branstock 기억 회수 후 Altar에서 능력 습득",
-            q = "Branstock Khalder",
+            q = "Meditation on the Light",
           },
         },
         place = "Branstock Khalder",
@@ -30156,7 +30156,7 @@ QuestCueZones = {
           {
             id = 77657,
             line = "Bromos 빼앗긴 libram 회수 후 복귀",
-            q = "Bromos Grummner",
+            q = "Relics of the Light",
           },
         },
         place = "Bromos Grummner",
@@ -30166,7 +30166,7 @@ QuestCueZones = {
           {
             id = 77667,
             line = "Marryk에게 spell notes 회수 후 복귀",
-            q = "Marryk Nurribit",
+            q = "Spell Research",
           },
         },
         place = "Marryk Nurribit",
@@ -41726,7 +41726,7 @@ QuestCueZones = {
         id = 99128,
         ko = "사납고 이빨 달린 역겨운 것들이라고 함.",
         p = "They're disgusting little things, with a vicious temper and teeth to match.",
-        q = "Jason Mathers",
+        q = "Slimy Menace",
       },
       {
         b = {
@@ -41735,7 +41735,7 @@ QuestCueZones = {
         id = 99128,
         ko = "여기서도 울음소리가 들려 악몽에 나올 것 같다고 함.",
         p = "I can hear their warbling from here, it'll be in my nightmares.",
-        q = "Jason Mathers",
+        q = "Slimy Menace",
       },
       {
         b = {
@@ -41855,7 +41855,7 @@ QuestCueZones = {
         id = 99143,
         ko = "그 물고기 인간들은 진짜 물고기처럼 생각할 거라고 함.",
         p = "Those fish men must think like actual fish, right?",
-        q = "Lee Brown",
+        q = "Bottles and Baubles",
       },
       {
         b = {
@@ -41865,7 +41865,7 @@ QuestCueZones = {
         id = 99143,
         ko = "즉 그들이 좋아하는 건 물고기도 좋아한다고 함.",
         p = "Which means anything they like, fish will like!",
-        q = "Lee Brown",
+        q = "Bottles and Baubles",
       },
       {
         b = {
@@ -42493,32 +42493,32 @@ QuestCueZones = {
       },
       {
         main = false,
-        name = "Jason Mathers — Jason Mathers",
+        name = "Jason Mathers — A Net Disaster",
         steps = {
           {
             id = 99127,
             line = "Crystal Lake 그물 점검 후 상태 확인.",
-            q = "Jason Mathers",
+            q = "A Net Disaster",
           },
           {
             id = 99128,
             line = "Crystal Lake murloc 처치.",
-            q = "Jason Mathers",
+            q = "Slimy Menace",
           },
           {
             id = 99129,
             line = "Remy 'Two Times'에게 murloc 문제 상담.",
-            q = "Jason Mathers",
+            q = "A Man About a Murloc",
           },
           {
             id = 99130,
             line = "murloc bait 재료 모으기 (duskweed 등).",
-            q = "Remy \"Two Times\"",
+            q = "An Enticing Offer",
           },
           {
             id = 99131,
             line = "Jason Mathers에게 가서 bait 받으라고 전함.",
-            q = "Remy \"Two Times\"",
+            q = "Baited for Success",
           },
         },
         sum = "Jason Mathers 어획 건: 그물 점검, murloc 처치, Remy 'Two Times'에게 bait 재료 모아 전달.",
@@ -42740,10 +42740,10 @@ QuestCueZones = {
         n = "Remy \"Two Times\"",
         quests = {
           "Gold Dust Exchange",
-          "Remy \"Two Times\"",
-          "Remy \"Two Times\"",
+          "An Enticing Offer",
+          "Baited for Success",
           "A Fishy Peril",
-          "Jason Mathers",
+          "A Man About a Murloc",
         },
         role = "의뢰인",
         side = "Alliance",
@@ -42780,10 +42780,10 @@ QuestCueZones = {
       {
         n = "Jason Mathers",
         quests = {
-          "Jason Mathers",
-          "Jason Mathers",
-          "Jason Mathers",
-          "Remy \"Two Times\"",
+          "A Net Disaster",
+          "Slimy Menace",
+          "A Man About a Murloc",
+          "Baited for Success",
         },
         role = "의뢰인",
         side = "Alliance",
@@ -42940,7 +42940,7 @@ QuestCueZones = {
           "Encrypted Letter",
           "Relics of the Light",
           "Thrice Stolen",
-          "Khelden Bremen",
+          "Spell Research",
           "Stolen Power",
           "Brotherhood of Thieves",
           "The Stolen Tome",
@@ -43069,7 +43069,7 @@ QuestCueZones = {
           {
             id = 77620,
             line = "Defias에게서 연구 노트 회수 후 Khelden에게 주문 배움.",
-            q = "Khelden Bremen",
+            q = "Spell Research",
           },
         },
         place = "Khelden Bremen",
@@ -43129,7 +43129,7 @@ QuestCueZones = {
           {
             id = 99143,
             line = "murloc 야영지 쓰레기 6개를 Lee Brown에게 전달.",
-            q = "Lee Brown",
+            q = "Bottles and Baubles",
           },
         },
         place = "Lee Brown",
@@ -43249,7 +43249,7 @@ QuestCueZones = {
           {
             id = 91733,
             line = "Waterlogged 도구 3종 회수 후 Ormin Pelford에게.",
-            q = "Ormin Pelford",
+            q = "Downstream",
           },
         },
         place = "Ormin Pelford",
@@ -54995,7 +54995,7 @@ QuestCueZones = {
         id = 86667,
         ko = "요청한 snow를 보내줬다고 함",
         p = "She sent the snow that I asked for!",
-        q = "Norric Lochthane",
+        q = "Snowbound",
       },
       {
         b = {
@@ -55005,7 +55005,7 @@ QuestCueZones = {
         id = 86667,
         ko = "직접 방문해 주길 바랐는데 아쉽다고 함",
         p = "A pity, though, I was hoping she would come and visit herself.",
-        q = "Norric Lochthane",
+        q = "Snowbound",
       },
       {
         b = {
@@ -55578,7 +55578,7 @@ QuestCueZones = {
         quests = {
           "Call of Water",
           "Call of Water",
-          "Norric Lochthane",
+          "Snowbound",
         },
         role = "의뢰인",
         side = "Alliance",
@@ -55791,7 +55791,7 @@ QuestCueZones = {
           {
             id = 86667,
             line = "Norric에게 Jar of Snow 전달",
-            q = "Norric Lochthane",
+            q = "Snowbound",
           },
         },
         place = "Grenhild Darktalon",
@@ -119641,7 +119641,7 @@ QuestCueZones = {
         id = 306,
         ko = "그런데 이 살육은 언제 끝나는 거임?",
         p = "But when will the killing end?",
-        q = "In Search of The Excavation Team",
+        q = "In Search of the Excavation Team",
       },
       {
         b = {
@@ -119797,7 +119797,7 @@ QuestCueZones = {
         id = 634,
         ko = "명예와 의무상, Stromgarde가 왕의 깃발을 다시 세울 때까지 Highlands를 떠날 수 없음.",
         p = "Honor and duty require that we do not leave the Highlands until Stromgarde raises the mighty banner of the King once again.",
-        q = "Plea To The Alliance",
+        q = "Plea to the Alliance",
       },
       {
         b = {
@@ -119806,7 +119806,7 @@ QuestCueZones = {
         id = 634,
         ko = "Longbraid에게 그는 혼자 알아서 하라고 전하겠음...",
         p = "I will send word to Longbraid that he is on his own...",
-        q = "Plea To The Alliance",
+        q = "Plea to the Alliance",
       },
       {
         b = {
@@ -120264,7 +120264,7 @@ QuestCueZones = {
           {
             id = 306,
             line = "Merrin 쪽지를 Tarrel에게 가져감",
-            q = "In Search of The Excavation Team",
+            q = "In Search of the Excavation Team",
           },
         },
         sum = "Tarrel Rockweaver가 Hollee 쪽지 전달을 요청함, 이후 Merrin 쪽지를 가져오게 함.",
@@ -120448,7 +120448,7 @@ QuestCueZones = {
           {
             id = 634,
             line = "Rhag Garmason이 Alliance에 병력 지원을 요청하라고 함",
-            q = "Plea To The Alliance",
+            q = "Plea to the Alliance",
           },
         },
         sum = "Rhag Garmason이 Ol' Rustlocke 수색과 양피지 보고를 요청함, 이후 폭발물 파괴 후 Captain Nials에게 찾아가게 함.",
@@ -120628,7 +120628,7 @@ QuestCueZones = {
         quests = {
           "The Thandol Span",
           "The Thandol Span",
-          "Plea To The Alliance",
+          "Plea to the Alliance",
           "The Thandol Span",
         },
         role = "의뢰인",
@@ -120721,7 +120721,7 @@ QuestCueZones = {
         quests = {
           "In Search of the Excavation Team",
           "Unrequited Love",
-          "In Search of The Excavation Team",
+          "In Search of the Excavation Team",
         },
         role = "의뢰인",
         side = "Alliance",
@@ -123051,7 +123051,7 @@ QuestCueZones = {
         id = 92515,
         ko = "먼 거리에서... 그리고 검을 든 누군가의 뒤에 숨어서, 당연히.",
         p = "From a safe distance... and while standing behind someone holding a sword, of course.",
-        q = "Indari Sunseam",
+        q = "The Problem With Prideclaws",
       },
       {
         b = {
@@ -123060,7 +123060,7 @@ QuestCueZones = {
         id = 92515,
         ko = "험한 일이 될 거라고는 안 했잖아?",
         p = "I didn't say it wouldn't be a dirty job, did I?",
-        q = "Indari Sunseam",
+        q = "The Problem With Prideclaws",
       },
       {
         b = {
@@ -123079,7 +123079,7 @@ QuestCueZones = {
         id = 93951,
         ko = "머리에 꽂을 깃털을 모으는 건 허영스러운 사소한 일일 수 있다고 함.",
         p = "It might seem a bit of a vain triviality, gathering feathers for our hair.",
-        q = "Taleen Shimmerthread",
+        q = "A Little Beauty",
       },
       {
         b = {
@@ -123090,7 +123090,7 @@ QuestCueZones = {
         id = 93951,
         ko = "내가 만든 것이 누군가를 기쁘게 하면 그날은 좋은 날이라고 여김.",
         p = "If one thing I create brings someone joy, then I will consider that to be a good day.",
-        q = "Taleen Shimmerthread",
+        q = "A Little Beauty",
       },
       {
         b = {
@@ -123100,7 +123100,7 @@ QuestCueZones = {
         id = 92528,
         ko = "그녀가 이 빌어먹을 컬트 전체의 우두머리임!",
         p = "She's the leader of the whole damned cult!",
-        q = "Constable Aonda",
+        q = "Among the Faithful",
       },
       {
         b = {
@@ -123111,7 +123111,7 @@ QuestCueZones = {
         id = 92550,
         ko = "나는 여기 남아 시민과 몇 안 되는 평화유지군을 조직해 방어 준비를 함... 혹시 당신이 못 돌아올 경우에.",
         p = "I'll stay here and organize the citizens and our few peacekeepers to prepare a defense... just in case you don't return.",
-        q = "Constable Aonda",
+        q = "Havoc in the Highlands",
       },
       {
         b = {
@@ -123122,7 +123122,7 @@ QuestCueZones = {
         id = 92849,
         ko = "그들은 나를 동굴 입구로 끌고 가 의식이 거의 없고 피를 흘리는 채로 내버려 둠.",
         p = "They forced me over to the mouth of the cave and left me there, barely conscious and bleeding.",
-        q = "Fillion Flamebreeze",
+        q = "The Missing Scholar",
       },
       {
         b = {
@@ -123133,7 +123133,7 @@ QuestCueZones = {
         id = 92849,
         ko = "기절하기 전 마지막 기억은 거대한 날개 달린 짐승이 동굴에서 나와 나를 낚아챈 것임.",
         p = "The last thing I remember before blacking out is a massive winged beast emerging from the cave and scooping me up.",
-        q = "Fillion Flamebreeze",
+        q = "The Missing Scholar",
       },
       {
         b = {
@@ -123142,7 +123142,7 @@ QuestCueZones = {
         id = 92849,
         ko = "당신이 오지 않았다면 나는 그 짐승과 새끼들의 저녁거리가 됐을 거라고 함.",
         p = "I think it's safe to say that if you hadn't come along, I'd have been dinner for that beast and its younglings.",
-        q = "Fillion Flamebreeze",
+        q = "The Missing Scholar",
       },
       {
         b = {
@@ -123153,7 +123153,7 @@ QuestCueZones = {
         id = 92840,
         ko = "잘못된 믿음에 똑같이 얽매여 있어서, 내버려 두면 둘 다 똑같이 위험하다고 함.",
         p = "Equally slavish to their misplaced beliefs, they are both equally dangerous if left to their own devices.",
-        q = "Elaadrin Evengale",
+        q = "Catching Wind",
       },
       {
         b = {
@@ -123163,7 +123163,7 @@ QuestCueZones = {
         id = 92840,
         ko = "안타깝게도 소문이 퍼져서 Windshapers가 이미 '학살'이라고 부르고 있음.",
         p = "Unfortunately, word has spread and the Windshapers are already calling it a 'massacre'.",
-        q = "Elaadrin Evengale",
+        q = "Catching Wind",
       },
       {
         b = {
@@ -123173,7 +123173,7 @@ QuestCueZones = {
         id = 92840,
         ko = "발란아르에서는 감히 보복하지 못하겠지만 절대 잊지 않을 것이라고 함.",
         p = "They wouldn't dare to retaliate here in Valanaar, but they will certainly not forget.",
-        q = "Elaadrin Evengale",
+        q = "Catching Wind",
       },
       {
         b = {
@@ -123183,7 +123183,7 @@ QuestCueZones = {
         id = 92834,
         ko = "Belathaan의 혀가 은색 안료에 담긴 채 방금 상자로 도착했다고 함.",
         p = "A box just arrived containing Belathaan's tongue, dipped in silver pigment.",
-        q = "Elaadrin Evengale",
+        q = "Avenged Tenfold",
       },
       {
         b = {
@@ -123193,7 +123193,7 @@ QuestCueZones = {
         id = 92834,
         ko = "...컬트는 우리의 신중함을 약함으로 착각했고, 그 대가를 치를 준비가 전혀 안 됨.",
         p = "...however, the cult mistook our prudence for weakness and they are not nearly ready to pay the cost of that error.",
-        q = "Elaadrin Evengale",
+        q = "Avenged Tenfold",
       },
       {
         b = {
@@ -123204,7 +123204,7 @@ QuestCueZones = {
         id = 92860,
         ko = "그는 사실 내 사촌이었고, Zephras를 섬기는 훌륭한 마법사였다고 함.",
         p = "He was actually my cousin and he was a good mage and servant of Zephras.",
-        q = "Valennia Stormfist",
+        q = "In Service of Zephras",
       },
       {
         b = {
@@ -123215,7 +123215,7 @@ QuestCueZones = {
         id = 92642,
         ko = "Valennia는 대규모 공격을 막는 데 한 명만 보냈음... 바람 덕분에.",
         p = "Valennia only sent one person to help repel a full-scale assault... by the winds.",
-        q = "Yorana Windyreed",
+        q = "Disrupting Logistics",
       },
       {
         b = {
@@ -123225,7 +123225,7 @@ QuestCueZones = {
         id = 92642,
         ko = "작은 기적에 바람께 감사해야겠지.",
         p = "Thank the winds for small miracles, I suppose.",
-        q = "Yorana Windyreed",
+        q = "Disrupting Logistics",
       },
       {
         b = {
@@ -123236,7 +123236,7 @@ QuestCueZones = {
         id = 92645,
         ko = "컬트가 통제를 벗어나기 전엔 평화유지군이었고, 그때도 이상했다고 함.",
         p = "She used to be a peacekeeper before the cult got out of control, and even then she was... off.",
-        q = "Yorana Windyreed",
+        q = "Breaking the Breaker",
       },
       {
         b = {
@@ -123246,7 +123246,7 @@ QuestCueZones = {
         id = 92645,
         ko = "그녀를 막아줄 사람이 없으니 지금은 얼마나 더 잔인할지 짐작만 한다고 함.",
         p = "I can only imagine how much worse she is now with no one to check her more brutal impulses.",
-        q = "Yorana Windyreed",
+        q = "Breaking the Breaker",
       },
       {
         b = {
@@ -123256,7 +123256,7 @@ QuestCueZones = {
         id = 92880,
         ko = "지원군을 요청했는데 대신 떠오르는 영웅이 왔다고 함.",
         p = "I asked for reinforcements and it seems that I got a burgeoning hero instead.",
-        q = "Valennia Stormfist",
+        q = "Return to Valanaar",
       },
       {
         b = {
@@ -123266,7 +123266,7 @@ QuestCueZones = {
         id = 93958,
         ko = "안에서 처음엔 치열했는데... 불길할 만큼 조용해졌음.",
         p = "The fighting was thick in there at first, but it's grown... unsettlingly quiet.",
-        q = "Hyusaa Quickbreeze",
+        q = "The Inner Sanctum",
       },
       {
         b = {
@@ -123276,7 +123276,7 @@ QuestCueZones = {
         id = 93835,
         ko = "너무 많이 맞아서 여기서 쓰러질 것 같다고 함.",
         p = "I'm afraid I took one too many hits and this is where I stay.",
-        q = "Elaadrin Evengale",
+        q = "Confront Lorthuna",
       },
       {
         b = {
@@ -123297,7 +123297,7 @@ QuestCueZones = {
         id = 94487,
         ko = "폭풍에 저주받은 이 컬트 신도들은 shen'dorei라 불릴 자격이 없다고 함.",
         p = "These storm cursed cultists don't deserve to be called shen'dorei.",
-        q = "Elegael Thornpaw",
+        q = "Unwanted and Unworthy",
       },
       {
         b = {
@@ -123307,7 +123307,7 @@ QuestCueZones = {
         id = 94487,
         ko = "숲의 짐승들이 시체를 가져가도 된다고 함.",
         p = "The beasts of the forest can have their bodies.",
-        q = "Elegael Thornpaw",
+        q = "Unwanted and Unworthy",
       },
       {
         b = {
@@ -123318,7 +123318,7 @@ QuestCueZones = {
         id = 94487,
         ko = "그들의 재는 바람을 맞을 자격도 없다고 함.",
         p = "Their ashes don't deserve the winds.",
-        q = "Elegael Thornpaw",
+        q = "Unwanted and Unworthy",
       },
       {
         b = {
@@ -123329,7 +123329,7 @@ QuestCueZones = {
         id = 94488,
         ko = "그가 동족의 피를 흘리면 어떻게 되는지 보여줘라!",
         p = "Show him what happens when he spills the blood of his kin!",
-        q = "Elegael Thornpaw",
+        q = "The Ties That Bind",
       },
       {
         b = {
@@ -123339,7 +123339,7 @@ QuestCueZones = {
         id = 94488,
         ko = "우리 동족의 목숨이 당신에게 그렇게 하찮은가, Haalien?",
         p = "Are our brethren's lives truly worth so little to you, Haalien?",
-        q = "Elegael Thornpaw",
+        q = "The Ties That Bind",
       },
       {
         b = {
@@ -123350,7 +123350,7 @@ QuestCueZones = {
         id = 94488,
         ko = "내 안에 아무리 분노가 있어도 내 사촌을 쓰러뜨리기는 어려웠다고 함.",
         p = "No matter how much rage I have within me, it would have been difficult to strike down my own cousin.",
-        q = "Elegael Thornpaw",
+        q = "The Ties That Bind",
       },
       {
         b = {
@@ -123359,7 +123359,7 @@ QuestCueZones = {
         id = 94489,
         ko = "그들 전부가 대가를 치를 것임.",
         p = "They will ALL pay.",
-        q = "Elegael Thornpaw",
+        q = "The Wounds of Betrayal",
       },
       {
         b = {
@@ -123370,7 +123370,7 @@ QuestCueZones = {
         id = 94489,
         ko = "Al'Aketh와 손잡는 자는 내 분노를 맛보게 될 것임!",
         p = "Anyone who allies with the Al'aketh will feel my wrath!",
-        q = "Elegael Thornpaw",
+        q = "The Wounds of Betrayal",
       },
       {
         b = {
@@ -123379,7 +123379,7 @@ QuestCueZones = {
         id = 94490,
         ko = "우리가 방해가 된다는 이유로 내 민족을 학살했음!",
         p = "They murdered my people because we were an inconvenience!",
-        q = "Elegael Thornpaw",
+        q = "Ripped Missive",
       },
       {
         b = {
@@ -123389,7 +123389,7 @@ QuestCueZones = {
         id = 94490,
         ko = "컬트 신도 하나하나를 내 송곳니로 찢어버리겠음!",
         p = "I shall tear apart every cultist with my fangs!",
-        q = "Elegael Thornpaw",
+        q = "Ripped Missive",
       },
       {
         b = {
@@ -123399,7 +123399,7 @@ QuestCueZones = {
         id = 94490,
         ko = "이곳을 살아서 떠나는 자가 하나도 없게 하겠음.",
         p = "I will make sure none leave this place with their lives.",
-        q = "Elegael Thornpaw",
+        q = "Ripped Missive",
       },
       {
         b = {
@@ -123410,7 +123410,7 @@ QuestCueZones = {
         id = 94491,
         ko = "잃은 것을 표현할 말이 나에게는 없음.",
         p = "There are no words I possess that can describe the loss.",
-        q = "Lotheluum Starbreeze",
+        q = "The Fate of the Den",
       },
       {
         b = {
@@ -123420,7 +123420,7 @@ QuestCueZones = {
         id = 94491,
         ko = "동료들의 희생이 헛되지 않게 하겠음.",
         p = "I will not let my fellows sacrifice be in vain.",
-        q = "Lotheluum Starbreeze",
+        q = "The Fate of the Den",
       },
       {
         b = {
@@ -123431,7 +123431,7 @@ QuestCueZones = {
         id = 93165,
         ko = "Al'Aketh가 우리 거주지에 큰 비극을 안겼고, 피는 피로 갚아야 한다고 함.",
         p = "The Al'Aketh have visited great tragedy upon our enclave, and blood must be repaid with blood.",
-        q = "Vayn Moongaze",
+        q = "Mercy Falls on Deaf Ears",
       },
       {
         b = {
@@ -123442,7 +123442,7 @@ QuestCueZones = {
         id = 93165,
         ko = "이 섬의 컬트 신도 하나하나의 목을 내 송곳니가 뚫을 때까지 쉬지 않겠음.",
         p = "I will not rest until my fangs have gone through the throat of every single cultist on this isle.",
-        q = "Vayn Moongaze",
+        q = "Mercy Falls on Deaf Ears",
       },
       {
         b = {
@@ -123453,7 +123453,7 @@ QuestCueZones = {
         id = 92462,
         ko = "몸에 벌레 내장이 잔뜩 묻은 걸 보니 대단한 창궐인 것 같음.",
         p = "Judging by the amount of bug entrails covering you, this must be quite the infestation.",
-        q = "Elatrell Featherlight",
+        q = "Infestation Investigation",
       },
       {
         b = {
@@ -123462,7 +123462,7 @@ QuestCueZones = {
         id = 92474,
         ko = "그는 싫어하겠지만, 당신이 그를 화나게 하면 나는 아주 재밌을 것임!",
         p = "He won't like it but I'll certainly get a good laugh if you can get him all worked up!",
-        q = "Rorian the Dayseeker",
+        q = "Falling With Style",
       },
       {
         b = {
@@ -123472,7 +123472,7 @@ QuestCueZones = {
         id = 92474,
         ko = "Myriaal이 공중 능력을 무모하게 쓰지 말라고 다른 이를 부추기지 말라고 몇 번을 말해야 하나!",
         p = "How many times do I need to tell Myriaal not to encourage others to make reckless usage of our skyborne gifts!",
-        q = "Rorian the Dayseeker",
+        q = "Falling With Style",
       },
       {
         b = {
@@ -123481,7 +123481,7 @@ QuestCueZones = {
         id = 92483,
         ko = "그는 수상한 자이지만, 당신도 마찬가지임.",
         p = "He's a shady fellow, but then again, so are you.",
-        q = "Akeri Duskblade",
+        q = "At Home in the Shadows",
       },
       {
         b = {
@@ -123491,7 +123491,7 @@ QuestCueZones = {
         id = 92483,
         ko = "도랑에서 목이 베일 수도 있음.",
         p = "You also might end up with your throat slit in a ditch.",
-        q = "Akeri Duskblade",
+        q = "At Home in the Shadows",
       },
       {
         b = {
@@ -123501,7 +123501,7 @@ QuestCueZones = {
         id = 92463,
         ko = "이 '모험가' 일이 안 맞으면 훌륭한 순찰병이 될 수 있음.",
         p = "You'd make a fine ranger if this whole \"adventurer\" thing doesn't work out for you.",
-        q = "Elatrell Featherlight",
+        q = "The Cirrusfly Queen",
       },
       {
         b = {
@@ -123511,7 +123511,7 @@ QuestCueZones = {
         id = 92465,
         ko = "그로브에서 shen'dorei 피를 흘리는 건 괴롭지만, 해야 할 일을 함.",
         p = "It pains me to shed shen'dorei blood here in the grove, but we do what we must.",
-        q = "Yala Windwatcher",
+        q = "Agitators",
       },
       {
         b = {
@@ -123522,7 +123522,7 @@ QuestCueZones = {
         id = 92597,
         ko = "고귀한 혈통의 아들딸로서 잠재력을 깨닫는 것만이 구원의 길이라고 함.",
         p = "Realizing our true potential as sons and daughters of the highborne is our only path to salvation.",
-        q = "Falorne Fallwind",
+        q = "Reading the Ley Lines",
       },
       {
         b = {
@@ -123533,7 +123533,7 @@ QuestCueZones = {
         id = 94413,
         ko = "Windshapers는 우리가 잠재력을 실현하느니 차라리 시들어 죽는 걸 보려 함.",
         p = "The Windshapers would sooner see us languish and die than allow us to realize our full potential as a people.",
-        q = "Rathiril Sunlance",
+        q = "A Magical Affront",
       },
       {
         b = {
@@ -123635,7 +123635,7 @@ QuestCueZones = {
         id = 92703,
         ko = "그런데 대신 영웅을 찾았다고 함.",
         p = "But instead I found a hero.",
-        q = "Alvarion Windfield",
+        q = "Deliver the News",
       },
       {
         b = {
@@ -123645,7 +123645,7 @@ QuestCueZones = {
         id = 92703,
         ko = "Skywall에 오기 전 옛 이야기 속 진짜 영웅 같은 사람이라고 함.",
         p = "A real hero, like the stories from before we came to Skywall.",
-        q = "Alvarion Windfield",
+        q = "Deliver the News",
       },
       {
         b = {
@@ -123654,7 +123654,7 @@ QuestCueZones = {
         id = 93797,
         ko = "이 가지가 당신에게 노래를 했나요?",
         p = "Did this branch sing to you, perhaps?",
-        q = "Belann Windwood",
+        q = "Boughs in the Wind",
       },
       {
         b = {
@@ -123664,7 +123664,7 @@ QuestCueZones = {
         id = 93797,
         ko = "가지가 모험가를 고르는 경우가 많고, 그 반대는 드물다고 함.",
         p = "It has often been the case that the branch picks the adventurer, and not the other way around.",
-        q = "Belann Windwood",
+        q = "Boughs in the Wind",
       },
       {
         b = {
@@ -123686,7 +123686,7 @@ QuestCueZones = {
         id = 93159,
         ko = "숲의 정령들이 노력하지만 결국 나에게 노래만 부른다고 함.",
         p = "The forest spirits try, but they just end up singing at me.",
-        q = "Strange Hermit",
+        q = "The Strange Hermit",
       },
       {
         b = {
@@ -123695,7 +123695,7 @@ QuestCueZones = {
         id = 93159,
         ko = "그것도 나름 좋지만, 별로 자극적인 대화는 아님.",
         p = "That's nice in its own way, but not exactly s-stimulating conversation.",
-        q = "Strange Hermit",
+        q = "The Strange Hermit",
       },
       {
         b = {
@@ -123705,7 +123705,7 @@ QuestCueZones = {
         id = 93160,
         ko = "바깥은 위험해서 거대한 새의 먹이가 되고 싶지 않다고 함!",
         p = "It's dangerous out there and I'd rather not become a giant bird's lunch!",
-        q = "Strange Hermit",
+        q = "The Forest's Bounty",
       },
       {
         b = {
@@ -123714,7 +123714,7 @@ QuestCueZones = {
         id = 93172,
         ko = "지금껏 들은 어떤 노래와도 다르고 분명 노래인데... 너무 슬프다고 함.",
         p = "It's not like any song I've heard before, but its definitely a song and its... just so sad.",
-        q = "Strange Hermit",
+        q = "Free the Hollows",
       },
       {
         b = {
@@ -123747,7 +123747,7 @@ QuestCueZones = {
         id = 92544,
         ko = "여기서 당신과 함께 뛰어내리고 싶은 충동을 억누르기 힘들었다고 함.",
         p = "It was all I could do to stop myself from going over and joining you from my position here.",
-        q = "Hanaa Nightwind",
+        q = "Al'Aketh Thugs",
       },
       {
         b = {
@@ -123778,7 +123778,7 @@ QuestCueZones = {
         id = 94897,
         ko = "너무 많은 것이... 우리 삶이 막 시작된 것 같다고 함.",
         p = "There was so much... it feels as if our lives together had just started.",
-        q = "Ealaane Nimbuswalker",
+        q = "The Fate of a Loved One",
       },
       {
         b = {
@@ -123789,7 +123789,7 @@ QuestCueZones = {
         id = 94897,
         ko = "세상이 내 집과 사랑을 동시에 앗아가다니 잔인하다고 함.",
         p = "The world is cruel to take both my home and my love from me.",
-        q = "Ealaane Nimbuswalker",
+        q = "The Fate of a Loved One",
       },
     },
     extra = {},
@@ -123815,17 +123815,17 @@ QuestCueZones = {
     lines = {
       {
         main = true,
-        name = "Constable Aonda",
+        name = "Welcome to Shen'dar Village",
         steps = {
           {
             id = 93461,
             line = "Rathiril·Coriella에게 말 걸어 High Order 확인",
-            q = "Constable Aonda",
+            q = "Welcome to Shen'dar Village",
           },
           {
             id = 92515,
             line = "Prideclaw 가죽 10개 모으기",
-            q = "Indari Sunseam",
+            q = "The Problem With Prideclaws",
           },
           {
             id = 92553,
@@ -123835,22 +123835,22 @@ QuestCueZones = {
           {
             id = 92516,
             line = "Hippogryph 새끼·수호자·우두머리 처치",
-            q = "Teeri Wellwind",
+            q = "Hippogryph Harrassment",
           },
           {
             id = 92517,
             line = "Badwind Bennic과 산적 10명 처치",
-            q = "Constable Aonda",
+            q = "The Criminal Element",
           },
           {
             id = 93319,
             line = "빼앗긴 Windstone 10개 회수",
-            q = "Teeri Wellwind",
+            q = "Pilfered Windstones",
           },
           {
             id = 93951,
             line = "Hippogryph 깃털 8개 모으기",
-            q = "Taleen Shimmerthread",
+            q = "A Little Beauty",
           },
           {
             id = 93036,
@@ -123865,37 +123865,37 @@ QuestCueZones = {
           {
             id = 92528,
             line = "Falaath Village 조사, 컬트 의도 파악",
-            q = "Constable Aonda",
+            q = "Among the Faithful",
           },
           {
             id = 92550,
             line = "Falaath 폐허에서 Commander Cyclas 처치",
-            q = "Constable Aonda",
+            q = "Havoc in the Highlands",
           },
           {
             id = 92551,
             line = "Stolen Shen'dar 보급품 10묶음 회수",
-            q = "Danarii Bellowveil",
+            q = "Stolen Supplies",
           },
           {
             id = 93926,
             line = "서쪽 감시탑에서 Vaaniel 찾기",
-            q = "Constable Aonda",
+            q = "The Western Watch",
           },
           {
             id = 93927,
             line = "죽은 평화유지군의 쪽지 확인",
-            q = "Constable Aonda",
+            q = "A Last Request",
           },
           {
             id = 92701,
             line = "Aonda 보고서를 Valennia에게 전달",
-            q = "Valennia Stormfist",
+            q = "To Valanaar",
           },
           {
             id = 92699,
             line = "Valanaar에서 Elaadrin Evengale 찾기",
-            q = "Elaadrin Evengale",
+            q = "The Supreme Magister",
           },
           {
             id = 93318,
@@ -123905,27 +123905,27 @@ QuestCueZones = {
           {
             id = 93948,
             line = "Shadowsong 가문 인장을 Talaanis에게 전달",
-            q = "Talaanis Shadowsong",
+            q = "Deliver the Signet",
           },
           {
             id = 93949,
             line = "마법 걸린 Skyhopper 8마리 처치",
-            q = "Valennia Stormfist",
+            q = "Bugged",
           },
           {
             id = 92727,
             line = "Fillion Flamebreeze 행방 알아내기",
-            q = "Bloodstained Satchel",
+            q = "The Missing Scholar",
           },
           {
             id = 92849,
             line = "Fillion Flamebreeze 계속 수색",
-            q = "Fillion Flamebreeze",
+            q = "The Missing Scholar",
           },
           {
             id = 92850,
             line = "Shriekling Matriarch 처치, 머리 전달",
-            q = "Dondallion Whisperwind",
+            q = "The Missing Scholar",
           },
           {
             id = 99260,
@@ -123935,112 +123935,112 @@ QuestCueZones = {
           {
             id = 92840,
             line = "Index Esoteria를 Standing Stones에서 사용",
-            q = "Elaadrin Evengale",
+            q = "Catching Wind",
           },
           {
             id = 92834,
             line = "Al'Aketh Windstone Charm 10개 모으기",
-            q = "Elaadrin Evengale",
+            q = "Avenged Tenfold",
           },
           {
             id = 98512,
             line = "Al'Aketh Assassins 10명 처치",
-            q = "Fendaal Windstone",
+            q = "Al'Aketh Assassins",
           },
           {
             id = 92709,
             line = "Elaadrin 말 듣고 임무 설명 듣기",
-            q = "Elaadrin Evengale",
+            q = "A Grand Adventure",
           },
           {
             id = 92860,
             line = "High Order 편에서 Valennia에게 보고",
-            q = "Valennia Stormfist",
+            q = "In Service of Zephras",
           },
           {
             id = 93320,
             line = "동쪽 감시탑에서 Yorana에게 보고",
-            q = "Yorana Windyreed",
+            q = "Tower Defense",
           },
           {
             id = 92642,
             line = "Healers 4명·Brawlers 8명 처치",
-            q = "Yorana Windyreed",
+            q = "Disrupting Logistics",
           },
           {
             id = 92645,
             line = "Commander Belguilos 처치",
-            q = "Yorana Windyreed",
+            q = "Breaking the Breaker",
           },
           {
             id = 92880,
             line = "Yorna 보고서를 Valennia에게 전달",
-            q = "Valennia Stormfist",
+            q = "Return to Valanaar",
           },
           {
             id = 92881,
             line = "Talaanis와 감시탑 공격 얘기 나누기",
-            q = "Talaanis Shadowsong",
+            q = "The High Elder's Request",
           },
           {
             id = 92643,
             line = "북서쪽 집의 Al'Aketh 배신자 찾기",
-            q = "Dead Cultist",
+            q = "The Turncoat",
           },
           {
             id = 92644,
             line = "푸른 크리스털을 Talaanis에게 전달",
-            q = "Talaanis Shadowsong",
+            q = "Unfortunate News",
           },
           {
             id = 94568,
             line = "Talaanis와 배신자 대화 지켜보기",
-            q = "Talaanis Shadowsong",
+            q = "The Cult's True Plans",
           },
           {
             id = 92640,
             line = "Valennia 지시 따라 신전 공격 준비",
-            q = "Valennia Stormfist",
+            q = "Desperate Times",
           },
           {
             id = 93065,
             line = "Gustberry 동쪽 도로에서 Valennia와 합류",
-            q = "Valennia Stormfist",
+            q = "Prepare for Battle",
           },
           {
             id = 92947,
             line = "",
-            q = "Hyusaa Quickbreeze",
+            q = "Making Our Move",
           },
           {
             id = 93958,
             line = "신전 내실에서 Valennia와 합류",
-            q = "Hyusaa Quickbreeze",
+            q = "The Inner Sanctum",
           },
           {
             id = 93835,
             line = "Rohashi Spires 포털로 Lorthuna 대결 합류",
-            q = "Elaadrin Evengale",
+            q = "Confront Lorthuna",
           },
           {
             id = 94369,
             line = "Al'Akir 위험에 대해 Talaanis와 대화",
-            q = "Talaanis Shadowsong",
+            q = "The Fate of Zephras",
           },
           {
             id = 92741,
             line = "Shriekling Talon 8개 모으기 (Shadowgale)",
-            q = "Iaadaria Bitterwind",
+            q = "Unwelcome Visitors",
           },
           {
             id = 93089,
             line = "떠나기 전 Elaadrin과 작별 인사",
-            q = "Elaadrin Evengale",
+            q = "What Comes Next",
           },
           {
             id = 94946,
             line = "skycutter 배 타고 Dalaran으로 떠남",
-            q = "Elaadrin Evengale",
+            q = "The Magical City of Dalaran",
           },
         },
         sum = "Aonda 체인: 컬트·산적 토벌 후 Valennia·Elaadrin에 보고, 결국 Dalaran으로 떠남",
@@ -124062,84 +124062,84 @@ QuestCueZones = {
           {
             id = 94486,
             line = "Shadowgale Shrieklings 깃털 20개 모으기",
-            q = "Elegael Thornpaw",
+            q = "Feathers for Binding",
           },
           {
             id = 94487,
             line = "Bloodied Heirloom 10개 모으기",
-            q = "Elegael Thornpaw",
+            q = "Unwanted and Unworthy",
           },
           {
             id = 94485,
             line = "Lady's Tear Moss 8개 모으기",
-            q = "Elegael Thornpaw",
+            q = "Tears of the Lady",
           },
           {
             id = 94488,
             line = "Commander Haalien 처치, 머리 전달",
-            q = "Elegael Thornpaw",
+            q = "The Ties That Bind",
           },
           {
             id = 94489,
             line = "Nightfang Den 드루이드 7명 치료, Jorel 찾기",
-            q = "Elegael Thornpaw",
+            q = "The Wounds of Betrayal",
           },
           {
             id = 94490,
             line = "찢어진 쪽지를 Elegael에게 전달",
-            q = "Elegael Thornpaw",
+            q = "Ripped Missive",
           },
           {
             id = 94491,
             line = "쪽지를 Lotheluum에게 전달",
-            q = "Lotheluum Starbreeze",
+            q = "The Fate of the Den",
           },
           {
             id = 93165,
             line = "Al'Aketh 신도 귀 10개 모으기",
-            q = "Vayn Moongaze",
+            q = "Mercy Falls on Deaf Ears",
           },
         },
         sum = "Elegael Thornpaw 체인: 약재 모으고 Haalien 처치 후 쪽지를 Lotheluum에 전달",
       },
       {
         main = false,
-        name = "Rorian the Dayseeker",
+        name = "Coming of Age",
         steps = {
           {
             id = 92460,
             line = "Thendal Grove에서 Rorian 만나기",
-            q = "Rorian the Dayseeker",
+            q = "Coming of Age",
           },
           {
             id = 92461,
             line = "Vuldren Juvenile 8마리 처치",
-            q = "Rorian the Dayseeker",
+            q = "Harmony in Balance",
           },
           {
             id = 92462,
             line = "Pesky Cirrusfly 8마리 처치",
-            q = "Elatrell Featherlight",
+            q = "Infestation Investigation",
           },
           {
             id = 92474,
             line = "감시탑에서 Walk on Air로 뛰어내리기",
-            q = "Rorian the Dayseeker",
+            q = "Falling With Style",
           },
           {
             id = 92481,
             line = "Recall Crystal 조사 후 Dorii에게 말 걸기",
-            q = "Dorii Brightwhisper",
+            q = "A Student of the Arcane",
           },
           {
             id = 92482,
             line = "쪽지 읽고 Tai'ree Farsight에게 말 걸기",
-            q = "Tai'ree Farsight",
+            q = "The Way of the Hunter",
           },
           {
             id = 92483,
             line = "쪽지 읽고 감시탑의 Akeri에게 가기",
-            q = "Akeri Duskblade",
+            q = "At Home in the Shadows",
           },
           {
             id = 92485,
@@ -124149,27 +124149,27 @@ QuestCueZones = {
           {
             id = 92532,
             line = "쪽지 읽고 Blademaster Ren에게 가기",
-            q = "Blademaster Ren",
+            q = "The Warrior's Path",
           },
           {
             id = 92463,
             line = "Cirrusfly Queen 처치",
-            q = "Elatrell Featherlight",
+            q = "The Cirrusfly Queen",
           },
           {
             id = 92464,
             line = "Yala Windwatcher에게 말 걸기",
-            q = "Yala Windwatcher",
+            q = "Elemental Unrest",
           },
           {
             id = 92465,
             line = "Roiling Winds 6마리·Converts 7명 처치",
-            q = "Yala Windwatcher",
+            q = "Agitators",
           },
           {
             id = 92469,
             line = "Al'Aketh 소식을 Rorian에게 전하기",
-            q = "Rorian the Dayseeker",
+            q = "Return to Rorian",
           },
           {
             id = 92471,
@@ -124179,47 +124179,47 @@ QuestCueZones = {
           {
             id = 92473,
             line = "Scrawny Ursera 발톱 6개 모으기",
-            q = "Valreaa Valewind",
+            q = "Aggressive Encroachment",
           },
           {
             id = 92597,
             line = "ley line에서 Read Ley Line 사용",
-            q = "Falorne Fallwind",
+            q = "Reading the Ley Lines",
           },
           {
             id = 93552,
             line = "Windstone Cluster 15개 모으기",
-            q = "Dalia the Collector",
+            q = "Harvesting Windstones",
           },
           {
             id = 92470,
             line = "Ursera 8마리 처치, Urs'anah 머리 가져오기",
-            q = "Aetheen of the Gales",
+            q = "Foul Matriarch",
           },
           {
             id = 92472,
             line = "Constable Aonda에게 보고",
-            q = "Aetheen of the Gales",
+            q = "The Next Step",
           },
           {
             id = 92596,
             line = "Rathiril Sunlance 옆에 앉아 대화",
-            q = "Rathiril Sunlance",
+            q = "The High Order",
           },
           {
             id = 94413,
             line = "Windshaper Novice Seer 6명 처치",
-            q = "Rathiril Sunlance",
+            q = "A Magical Affront",
           },
           {
             id = 96638,
             line = "Shen'dar 근처 Raan Wildwind에게 말 걸기",
-            q = "Raan Wildwind",
+            q = "The Adventurer",
           },
           {
             id = 96101,
             line = "캠프파이어 옆에서 /sit 후 휴식 버프 받기",
-            q = "Raan Wildwind",
+            q = "The Great Outdoors",
           },
           {
             id = 96646,
@@ -124321,24 +124321,24 @@ QuestCueZones = {
           {
             id = 92703,
             line = "Valanaar에서 Alvarion에게 보고",
-            q = "Alvarion Windfield",
+            q = "Deliver the News",
           },
         },
         sum = "Blood Tithe 체인: Aamelia 밑에서 재료 모으고 밴딧 처치, Alvarion에게 보고",
       },
       {
         main = false,
-        name = "Belann Windwood",
+        name = "Speak with Belann",
         steps = {
           {
             id = 93791,
             line = "Belann Windwood에게 말 걸고 주문 봉 제작 시작",
-            q = "Belann Windwood",
+            q = "Speak with Belann",
           },
           {
             id = 93797,
             line = "Wind-Infused Bough를 Belann에게 전달",
-            q = "Belann Windwood",
+            q = "Boughs in the Wind",
           },
         },
         sum = "Belann Windwood: 마법 봉을 만들기 위해 Wind-Infused Bough를 가져감",
@@ -124394,22 +124394,22 @@ QuestCueZones = {
       },
       {
         main = false,
-        name = "Strange Hermit — Strange Hermit",
+        name = "Strange Hermit — The Strange Hermit",
         steps = {
           {
             id = 93159,
             line = "Strange Hermit에게 말 걸어 대화하기",
-            q = "Strange Hermit",
+            q = "The Strange Hermit",
           },
           {
             id = 93160,
             line = "Shadowgale Acorn 8개 모으기",
-            q = "Strange Hermit",
+            q = "The Forest's Bounty",
           },
           {
             id = 93172,
             line = "Wind Hollow 10마리 처치",
-            q = "Strange Hermit",
+            q = "Free the Hollows",
           },
           {
             id = 93161,
@@ -124435,8 +124435,8 @@ QuestCueZones = {
         n = "Elaadrin Evengale",
         note = "",
         quests = {
-          "Valennia Stormfist",
-          "Elaadrin Evengale",
+          "Desperate Times",
+          "A Grand Adventure",
         },
         where = "",
       },
@@ -124444,8 +124444,8 @@ QuestCueZones = {
         n = "Rathiril Sunlance",
         note = "",
         quests = {
-          "Rathiril Sunlance",
-          "Constable Aonda",
+          "The High Order",
+          "Welcome to Shen'dar Village",
         },
         where = "",
       },
@@ -124453,8 +124453,8 @@ QuestCueZones = {
         n = "Talaanis Shadowsong",
         note = "",
         quests = {
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
+          "The Cult's True Plans",
+          "The Fate of Zephras",
         },
         where = "",
       },
@@ -124462,8 +124462,8 @@ QuestCueZones = {
         n = "Valennia Stormfist",
         note = "",
         quests = {
-          "Valennia Stormfist",
-          "Valennia Stormfist",
+          "Desperate Times",
+          "Prepare for Battle",
         },
         where = "",
       },
@@ -124472,7 +124472,7 @@ QuestCueZones = {
         note = "",
         quests = {
           "Violent Winds (Temp Disabled)",
-          "Strange Hermit",
+          "Free the Hollows",
         },
         where = "",
       },
@@ -124480,7 +124480,7 @@ QuestCueZones = {
         n = "Al'Aketh Spiritcaller",
         note = "",
         quests = {
-          "Hyusaa Quickbreeze",
+          "Making Our Move",
         },
         where = "",
       },
@@ -124489,7 +124489,7 @@ QuestCueZones = {
       {
         n = "Raan Wildwind",
         quests = {
-          "Raan Wildwind",
+          "The Great Outdoors",
           "Camping 101: Cooking",
           "Camping 101: Alchemy",
           "Camping 101: Blacksmithing",
@@ -124506,13 +124506,13 @@ QuestCueZones = {
       {
         n = "Rorian the Dayseeker",
         quests = {
-          "Rorian the Dayseeker",
-          "Dorii Brightwhisper",
-          "Tai'ree Farsight",
-          "Akeri Duskblade",
+          "Harmony in Balance",
+          "A Student of the Arcane",
+          "The Way of the Hunter",
+          "At Home in the Shadows",
           "A Student of Nature",
-          "Blademaster Ren",
-          "Yala Windwatcher",
+          "The Warrior's Path",
+          "Elemental Unrest",
           "Aetheen of the Gales",
         },
         role = "의뢰인",
@@ -124523,14 +124523,14 @@ QuestCueZones = {
       {
         n = "Constable Aonda",
         quests = {
-          "Constable Aonda",
-          "Constable Aonda",
-          "Constable Aonda",
+          "Welcome to Shen'dar Village",
+          "The Criminal Element",
+          "Havoc in the Highlands",
           "Infiltrating the Cult",
-          "Constable Aonda",
-          "Valennia Stormfist",
-          "Talaanis Shadowsong",
-          "Aetheen of the Gales",
+          "The Western Watch",
+          "To Valanaar",
+          "Deliver the Signet",
+          "The Next Step",
         },
         role = "의뢰인",
         side = "Both",
@@ -124540,13 +124540,13 @@ QuestCueZones = {
       {
         n = "Elegael Thornpaw",
         quests = {
-          "Elegael Thornpaw",
-          "Elegael Thornpaw",
-          "Elegael Thornpaw",
+          "Feathers for Binding",
+          "Unwanted and Unworthy",
+          "The Ties That Bind",
           "A Sacrifice in Vain",
-          "Elegael Thornpaw",
-          "Elegael Thornpaw",
-          "Lotheluum Starbreeze",
+          "Tears of the Lady",
+          "The Wounds of Betrayal",
+          "The Fate of the Den",
           "Unnerving Silence",
         },
         role = "의뢰인",
@@ -124557,14 +124557,14 @@ QuestCueZones = {
       {
         n = "Valennia Stormfist",
         quests = {
-          "Valennia Stormfist",
-          "Elaadrin Evengale",
-          "Talaanis Shadowsong",
-          "Yorana Windyreed",
-          "Hyusaa Quickbreeze",
-          "Valennia Stormfist",
-          "Elaadrin Evengale",
-          "Valennia Stormfist",
+          "Bugged",
+          "The Supreme Magister",
+          "The High Elder's Request",
+          "Tower Defense",
+          "Making Our Move",
+          "Prepare for Battle",
+          "Confront Lorthuna",
+          "To Valanaar",
         },
         role = "의뢰인",
         side = "Both",
@@ -124574,13 +124574,13 @@ QuestCueZones = {
       {
         n = "Elaadrin Evengale",
         quests = {
-          "Elaadrin Evengale",
-          "Elaadrin Evengale",
-          "Elaadrin Evengale",
-          "Valennia Stormfist",
-          "Talaanis Shadowsong",
-          "Elaadrin Evengale",
-          "Elaadrin Evengale",
+          "Avenged Tenfold",
+          "Catching Wind",
+          "A Grand Adventure",
+          "In Service of Zephras",
+          "The Fate of Zephras",
+          "The Magical City of Dalaran",
+          "The Supreme Magister",
           "Fillion's Mission",
         },
         role = "의뢰인",
@@ -124596,7 +124596,7 @@ QuestCueZones = {
           "Ornery Ornery Galestriders",
           "The Hills Have Eyes",
           "Standing Our Ground",
-          "Alvarion Windfield",
+          "Deliver the News",
           "Blood Tithe",
           "What Is My Purpose?",
         },
@@ -124608,14 +124608,14 @@ QuestCueZones = {
       {
         n = "Talaanis Shadowsong",
         quests = {
-          "Valennia Stormfist",
-          "Dead Cultist",
-          "Talaanis Shadowsong",
-          "Elaadrin Evengale",
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
+          "Desperate Times",
+          "The Turncoat",
+          "The Cult's True Plans",
+          "What Comes Next",
+          "Deliver the Signet",
+          "Unfortunate News",
+          "The High Elder's Request",
+          "The Fate of Zephras",
         },
         role = "의뢰인",
         side = "Both",
@@ -124639,9 +124639,9 @@ QuestCueZones = {
       {
         n = "Aetheen of the Gales",
         quests = {
-          "Aetheen of the Gales",
-          "Aetheen of the Gales",
-          "Raan Wildwind",
+          "Foul Matriarch",
+          "The Next Step",
+          "The Adventurer",
           "Aetheen of the Gales",
         },
         role = "의뢰인",
@@ -124652,9 +124652,9 @@ QuestCueZones = {
       {
         n = "Strange Hermit",
         quests = {
-          "Strange Hermit",
-          "Strange Hermit",
-          "Strange Hermit",
+          "The Strange Hermit",
+          "The Forest's Bounty",
+          "Free the Hollows",
         },
         role = "의뢰인",
         side = "Both",
@@ -124664,10 +124664,10 @@ QuestCueZones = {
       {
         n = "Yorana Windyreed",
         quests = {
-          "Yorana Windyreed",
-          "Yorana Windyreed",
-          "Valennia Stormfist",
-          "Yorana Windyreed",
+          "Disrupting Logistics",
+          "Breaking the Breaker",
+          "Return to Valanaar",
+          "Tower Defense",
         },
         role = "의뢰인",
         side = "Both",
@@ -124677,9 +124677,9 @@ QuestCueZones = {
       {
         n = "Rathiril Sunlance",
         quests = {
-          "Rathiril Sunlance",
-          "Rathiril Sunlance",
-          "Constable Aonda",
+          "The High Order",
+          "A Magical Affront",
+          "Welcome to Shen'dar Village",
         },
         role = "의뢰인",
         side = "Alliance",
@@ -124689,8 +124689,8 @@ QuestCueZones = {
       {
         n = "Ealaane Nimbuswalker",
         quests = {
-          "Ealaane Nimbuswalker",
-          "Ealaane Nimbuswalker",
+          "Aid For The Refugees",
+          "The Fate of a Loved One",
           "The Ancient Hilt",
         },
         role = "의뢰인",
@@ -124701,8 +124701,8 @@ QuestCueZones = {
       {
         n = "Elatrell Featherlight",
         quests = {
-          "Elatrell Featherlight",
-          "Elatrell Featherlight",
+          "Infestation Investigation",
+          "The Cirrusfly Queen",
         },
         role = "의뢰인",
         side = "Both",
@@ -124712,10 +124712,10 @@ QuestCueZones = {
       {
         n = "Fillion Flamebreeze",
         quests = {
-          "Dondallion Whisperwind",
+          "The Missing Scholar",
           "Fillion's Mission",
-          "Fillion Flamebreeze",
-          "Bloodstained Satchel",
+          "The Missing Scholar",
+          "The Missing Scholar",
         },
         role = "피해자",
         side = "Alliance",
@@ -124725,8 +124725,8 @@ QuestCueZones = {
       {
         n = "Teeri Wellwind",
         quests = {
-          "Teeri Wellwind",
-          "Teeri Wellwind",
+          "Hippogryph Harrassment",
+          "Pilfered Windstones",
         },
         role = "의뢰인",
         side = "Both",
@@ -124736,9 +124736,9 @@ QuestCueZones = {
       {
         n = "Yala Windwatcher",
         quests = {
-          "Yala Windwatcher",
-          "Rorian the Dayseeker",
-          "Yala Windwatcher",
+          "Agitators",
+          "Return to Rorian",
+          "Elemental Unrest",
         },
         role = "의뢰인",
         side = "Both",
@@ -124761,7 +124761,7 @@ QuestCueZones = {
         quests = {
           "The Great Ursera Spirit",
           "Unnerving Silence",
-          "Lotheluum Starbreeze",
+          "The Fate of the Den",
         },
         role = "의뢰인",
         side = "Both",
@@ -124773,7 +124773,7 @@ QuestCueZones = {
         quests = {
           "Falaath Village",
           "Infiltrating the Cult",
-          "Constable Aonda",
+          "Havoc in the Highlands",
         },
         role = "적 세력",
         side = "Both",
@@ -124783,14 +124783,14 @@ QuestCueZones = {
       {
         n = "Al'Aketh",
         quests = {
-          "Yala Windwatcher",
-          "Rorian the Dayseeker",
-          "Falorne Fallwind",
-          "Aetheen of the Gales",
-          "Hanaa Nightwind",
-          "Rathiril Sunlance",
-          "Rathiril Sunlance",
-          "Constable Aonda",
+          "Agitators",
+          "Return to Rorian",
+          "Reading the Ley Lines",
+          "The Next Step",
+          "Al'Aketh Thugs",
+          "The High Order",
+          "A Magical Affront",
+          "Havoc in the Highlands",
         },
         role = "적 세력",
         side = "",
@@ -124800,14 +124800,14 @@ QuestCueZones = {
       {
         n = "High Order",
         quests = {
-          "Rathiril Sunlance",
-          "Constable Aonda",
-          "Valennia Stormfist",
-          "Elaadrin Evengale",
-          "Bloodstained Satchel",
-          "Belann Windwood",
-          "Valennia Stormfist",
-          "Elaadrin Evengale",
+          "The High Order",
+          "Welcome to Shen'dar Village",
+          "Bugged",
+          "The Supreme Magister",
+          "The Missing Scholar",
+          "Speak with Belann",
+          "Desperate Times",
+          "Avenged Tenfold",
         },
         role = "조력자",
         side = "",
@@ -124817,14 +124817,14 @@ QuestCueZones = {
       {
         n = "Windshapers",
         quests = {
-          "Falorne Fallwind",
-          "Constable Aonda",
-          "Rathiril Sunlance",
+          "Reading the Ley Lines",
+          "Welcome to Shen'dar Village",
+          "A Magical Affront",
           "What Is My Purpose?",
-          "Elaadrin Evengale",
-          "Fillion Flamebreeze",
+          "The Supreme Magister",
+          "The Missing Scholar",
           "Fillion's Mission",
-          "Valennia Stormfist",
+          "Desperate Times",
         },
         role = "적 세력",
         side = "",
@@ -124834,12 +124834,12 @@ QuestCueZones = {
       {
         n = "Al'Akir",
         quests = {
-          "Aetheen of the Gales",
+          "The Next Step",
           "zzOLD UNUSED Cult Ambush",
-          "Constable Aonda",
+          "Among the Faithful",
           "Falaath Village",
           "Infiltrating the Cult",
-          "Talaanis Shadowsong",
+          "The Fate of Zephras",
         },
         role = "적 세력",
         side = "",
@@ -124849,11 +124849,11 @@ QuestCueZones = {
       {
         n = "High Elder Shadowsong",
         quests = {
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
-          "Elaadrin Evengale",
-          "Talaanis Shadowsong",
-          "Elaadrin Evengale",
+          "Unfortunate News",
+          "The High Elder's Request",
+          "Confront Lorthuna",
+          "The Fate of Zephras",
+          "What Comes Next",
         },
         role = "조력자",
         side = "",
@@ -124863,11 +124863,11 @@ QuestCueZones = {
       {
         n = "Lorthuna",
         quests = {
-          "Hanaa Nightwind",
-          "Constable Aonda",
-          "Valennia Stormfist",
-          "Elaadrin Evengale",
-          "Talaanis Shadowsong",
+          "Al'Aketh Thugs",
+          "Among the Faithful",
+          "Desperate Times",
+          "Confront Lorthuna",
+          "The Fate of Zephras",
         },
         role = "적 우두머리",
         side = "",
@@ -124877,8 +124877,8 @@ QuestCueZones = {
       {
         n = "Supreme Magister",
         quests = {
-          "Elaadrin Evengale",
-          "Dondallion Whisperwind",
+          "The Supreme Magister",
+          "The Missing Scholar",
           "Fillion's Mission",
         },
         role = "의뢰인",
@@ -124970,7 +124970,7 @@ QuestCueZones = {
           {
             id = 94414,
             line = "Halaan Hawk-Eye에게 빌린 시야로 pylon 보기",
-            q = "Halaan Hawk-Eye",
+            q = "The Anchors of Zephras",
           },
         },
         place = "Halaan Hawk-Eye",
@@ -124980,7 +124980,7 @@ QuestCueZones = {
           {
             id = 92544,
             line = "Malduko Cloudcrush 등 Al'Aketh 무리 처치",
-            q = "Hanaa Nightwind",
+            q = "Al'Aketh Thugs",
           },
         },
         place = "Hanaa Nightwind",
@@ -124990,7 +124990,7 @@ QuestCueZones = {
           {
             id = 93317,
             line = "Windsong Crawler 고기 6조각 모으기",
-            q = "Nyalah Brightfire",
+            q = "Crab Season",
           },
         },
         place = "Nyalah Brightfire",
@@ -125010,12 +125010,12 @@ QuestCueZones = {
           {
             id = 94896,
             line = "버려진 소지품 8개 회수 (Ban'aethal)",
-            q = "Ealaane Nimbuswalker",
+            q = "Aid For The Refugees",
           },
           {
             id = 94897,
             line = "Ban'aethal에서 Resaan 찾기",
-            q = "Ealaane Nimbuswalker",
+            q = "The Fate of a Loved One",
           },
         },
         place = "Ealaane Nimbuswalker",
@@ -125050,7 +125050,7 @@ QuestCueZones = {
         id = 92515,
         ko = "안전한 거리에서... 검 든 누군가 뒤에 서서, 물론.",
         p = "From a safe distance... and while standing behind someone holding a sword, of course.",
-        q = "Indari Sunseam",
+        q = "The Problem With Prideclaws",
       },
       {
         b = {
@@ -125059,7 +125059,7 @@ QuestCueZones = {
         id = 92515,
         ko = "더러운 일이 아니라고 한 적은 없음.",
         p = "I didn't say it wouldn't be a dirty job, did I?",
-        q = "Indari Sunseam",
+        q = "The Problem With Prideclaws",
       },
       {
         b = {
@@ -125078,7 +125078,7 @@ QuestCueZones = {
         id = 93951,
         ko = "머리에 꽂을 깃털 모으기는 하찮은 일처럼 보일 수 있음.",
         p = "It might seem a bit of a vain triviality, gathering feathers for our hair.",
-        q = "Taleen Shimmerthread",
+        q = "A Little Beauty",
       },
       {
         b = {
@@ -125089,7 +125089,7 @@ QuestCueZones = {
         id = 93951,
         ko = "내가 만든 게 누군가를 기쁘게 하면 좋은 날이라 여김.",
         p = "If one thing I create brings someone joy, then I will consider that to be a good day.",
-        q = "Taleen Shimmerthread",
+        q = "A Little Beauty",
       },
       {
         b = {
@@ -125110,7 +125110,7 @@ QuestCueZones = {
         id = 92528,
         ko = "면도 안 한 신병이 이런 손님 앞에 있는 건 부적절함.",
         p = "An unshaven recruit like yourself in the presence of such a guest would be inappropriate.",
-        q = "Constable Aonda",
+        q = "Among the Faithful",
       },
       {
         b = {
@@ -125120,7 +125120,7 @@ QuestCueZones = {
         id = 92528,
         ko = "그녀가 이 망할 사이비 교단의 우두머리임!",
         p = "She's the leader of the whole damned cult!",
-        q = "Constable Aonda",
+        q = "Among the Faithful",
       },
       {
         b = {
@@ -125131,7 +125131,7 @@ QuestCueZones = {
         id = 92550,
         ko = "남아서 시민과 치안병을 조직해 방어 준비함... 못 돌아올 경우 대비.",
         p = "I'll stay here and organize the citizens and our few peacekeepers to prepare a defense... just in case you don't return.",
-        q = "Constable Aonda",
+        q = "Havoc in the Highlands",
       },
       {
         b = {
@@ -125141,7 +125141,7 @@ QuestCueZones = {
         id = 93927,
         ko = "폭풍의 저주가 이 사이비 놈들에게 내리길!",
         p = "Storms curse on these cult bastards!",
-        q = "Constable Aonda",
+        q = "A Last Request",
       },
       {
         b = {
@@ -125242,7 +125242,7 @@ QuestCueZones = {
         id = 92642,
         ko = "Valennia는 대규모 공격에 한 명만 보냄... 바람의 뜻으로.",
         p = "Valennia only sent one person to help repel a full-scale assault... by the winds.",
-        q = "Yorana Windyreed",
+        q = "Disrupting Logistics",
       },
       {
         b = {
@@ -125253,7 +125253,7 @@ QuestCueZones = {
         id = 92645,
         ko = "사이비가 통제 불능이 되기 전엔 치안병이었음. 그때도 이상했음.",
         p = "She used to be a peacekeeper before the cult got out of control, and even then she was... off.",
-        q = "Yorana Windyreed",
+        q = "Breaking the Breaker",
       },
       {
         b = {
@@ -125263,7 +125263,7 @@ QuestCueZones = {
         id = 92645,
         ko = "견제할 사람이 없어 지금은 더 난폭할 거라 짐작함.",
         p = "I can only imagine how much worse she is now with no one to check her more brutal impulses.",
-        q = "Yorana Windyreed",
+        q = "Breaking the Breaker",
       },
       {
         b = {
@@ -125273,7 +125273,7 @@ QuestCueZones = {
         id = 92880,
         ko = "지원병을 청했는데 대신 성장 중인 영웅이 옴.",
         p = "I asked for reinforcements and it seems that I got a burgeoning hero instead.",
-        q = "Valennia Stormfist",
+        q = "Return to Valanaar",
       },
       {
         b = {
@@ -125313,7 +125313,7 @@ QuestCueZones = {
         id = 93958,
         ko = "처음엔 치열했는데 이제 불안할 정도로 조용해짐.",
         p = "The fighting was thick in there at first, but it's grown... unsettlingly quiet.",
-        q = "Hyusaa Quickbreeze",
+        q = "The Inner Sanctum",
       },
       {
         b = {
@@ -125334,7 +125334,7 @@ QuestCueZones = {
         id = 94487,
         ko = "이 폭풍 저주받은 사이비들은 shen'dorei라 불릴 자격 없음.",
         p = "These storm cursed cultists don't deserve to be called shen'dorei.",
-        q = "Elegael Thornpaw",
+        q = "Unwanted and Unworthy",
       },
       {
         b = {
@@ -125344,7 +125344,7 @@ QuestCueZones = {
         id = 94487,
         ko = "숲 짐승들은 시체를 가져가도 됨.",
         p = "The beasts of the forest can have their bodies.",
-        q = "Elegael Thornpaw",
+        q = "Unwanted and Unworthy",
       },
       {
         b = {
@@ -125355,7 +125355,7 @@ QuestCueZones = {
         id = 94487,
         ko = "그들의 재는 바람에 실릴 자격도 없음.",
         p = "Their ashes don't deserve the winds.",
-        q = "Elegael Thornpaw",
+        q = "Unwanted and Unworthy",
       },
       {
         b = {
@@ -125366,7 +125366,7 @@ QuestCueZones = {
         id = 94488,
         ko = "피붙이의 피를 흘리면 어떻게 되는지 보여줘라!",
         p = "Show him what happens when he spills the blood of his kin!",
-        q = "Elegael Thornpaw",
+        q = "The Ties That Bind",
       },
       {
         b = {
@@ -125376,7 +125376,7 @@ QuestCueZones = {
         id = 94488,
         ko = "우리 형제들 목숨이 너에겐 그리 하찮은가, Haalien?",
         p = "Are our brethren's lives truly worth so little to you, Haalien?",
-        q = "Elegael Thornpaw",
+        q = "The Ties That Bind",
       },
       {
         b = {
@@ -125387,7 +125387,7 @@ QuestCueZones = {
         id = 94488,
         ko = "분노가 아무리 커도 내 사촌을 쓰러뜨리기는 어려웠음.",
         p = "No matter how much rage I have within me, it would have been difficult to strike down my own cousin.",
-        q = "Elegael Thornpaw",
+        q = "The Ties That Bind",
       },
       {
         b = {
@@ -125396,7 +125396,7 @@ QuestCueZones = {
         id = 94489,
         ko = "그들 모두 대가를 치를 것임.",
         p = "They will ALL pay.",
-        q = "Elegael Thornpaw",
+        q = "The Wounds of Betrayal",
       },
       {
         b = {
@@ -125407,7 +125407,7 @@ QuestCueZones = {
         id = 94489,
         ko = "Al'Aketh와 손잡는 자는 내 분노를 받을 것임!",
         p = "Anyone who allies with the Al'aketh will feel my wrath!",
-        q = "Elegael Thornpaw",
+        q = "The Wounds of Betrayal",
       },
       {
         b = {
@@ -125416,7 +125416,7 @@ QuestCueZones = {
         id = 94490,
         ko = "우리가 거추장스럽다며 내 백성을 학살했음!",
         p = "They murdered my people because we were an inconvenience!",
-        q = "Elegael Thornpaw",
+        q = "Ripped Missive",
       },
       {
         b = {
@@ -125426,7 +125426,7 @@ QuestCueZones = {
         id = 94490,
         ko = "사이비 하나하나를 송곳니로 찢어버릴 것임!",
         p = "I shall tear apart every cultist with my fangs!",
-        q = "Elegael Thornpaw",
+        q = "Ripped Missive",
       },
       {
         b = {
@@ -125436,7 +125436,7 @@ QuestCueZones = {
         id = 94490,
         ko = "이곳에서 살아 나가는 자가 없게 할 것임.",
         p = "I will make sure none leave this place with their lives.",
-        q = "Elegael Thornpaw",
+        q = "Ripped Missive",
       },
       {
         b = {
@@ -125447,7 +125447,7 @@ QuestCueZones = {
         id = 93165,
         ko = "Al'Aketh가 집단에 대참사를 안겼으니 피에는 피로 갚아야 함.",
         p = "The Al'Aketh have visited great tragedy upon our enclave, and blood must be repaid with blood.",
-        q = "Vayn Moongaze",
+        q = "Mercy Falls on Deaf Ears",
       },
       {
         b = {
@@ -125458,7 +125458,7 @@ QuestCueZones = {
         id = 93165,
         ko = "섬의 사이비 신도 목을 전부 물 때까지 쉬지 않을 것임.",
         p = "I will not rest until my fangs have gone through the throat of every single cultist on this isle.",
-        q = "Vayn Moongaze",
+        q = "Mercy Falls on Deaf Ears",
       },
       {
         b = {
@@ -125469,7 +125469,7 @@ QuestCueZones = {
         id = 92462,
         ko = "벌레 내장으로 뒤덮인 걸 보니 큰 창궐인 듯함.",
         p = "Judging by the amount of bug entrails covering you, this must be quite the infestation.",
-        q = "Elatrell Featherlight",
+        q = "Infestation Investigation",
       },
       {
         b = {
@@ -125478,7 +125478,7 @@ QuestCueZones = {
         id = 92474,
         ko = "그는 싫어하겠지만 흥분시키면 크게 웃을 것임!",
         p = "He won't like it but I'll certainly get a good laugh if you can get him all worked up!",
-        q = "Rorian the Dayseeker",
+        q = "Falling With Style",
       },
       {
         b = {
@@ -125488,7 +125488,7 @@ QuestCueZones = {
         id = 92474,
         ko = "Myriaal에게 공중 능력 무모하게 쓰지 말라고 몇 번을 말해야 하나!",
         p = "How many times do I need to tell Myriaal not to encourage others to make reckless usage of our skyborne gifts!",
-        q = "Rorian the Dayseeker",
+        q = "Falling With Style",
       },
       {
         b = {
@@ -125497,7 +125497,7 @@ QuestCueZones = {
         id = 92483,
         ko = "그는 수상한 자이지만 너도 마찬가지임.",
         p = "He's a shady fellow, but then again, so are you.",
-        q = "Akeri Duskblade",
+        q = "At Home in the Shadows",
       },
       {
         b = {
@@ -125507,7 +125507,7 @@ QuestCueZones = {
         id = 92463,
         ko = "모험가 일이 안 되면 레인저 자질이 충분함.",
         p = "You'd make a fine ranger if this whole \"adventurer\" thing doesn't work out for you.",
-        q = "Elatrell Featherlight",
+        q = "The Cirrusfly Queen",
       },
       {
         b = {
@@ -125518,7 +125518,7 @@ QuestCueZones = {
         id = 92465,
         ko = "숲에서 shen'dorei 피를 흘리는 건 괴롭지만 해야 할 일임.",
         p = "It pains me to shed shen'dorei blood here in the grove, but we do what we must.",
-        q = "Yala Windwatcher",
+        q = "Agitators",
       },
       {
         b = {
@@ -125539,7 +125539,7 @@ QuestCueZones = {
         id = 94411,
         ko = "유혈은 원치 않지만 쫓아내기 위해 필요한 일을 하라.",
         p = "I am loathe to condone outright bloodshed, but do what you must to drive them off.",
-        q = "Illaya Amberwind",
+        q = "Meddlesome Mages",
       },
       {
         b = {
@@ -125550,7 +125550,7 @@ QuestCueZones = {
         id = 94411,
         ko = "High Order 마법사들은 마법 간섭의 결과를 전혀 개의치 않음.",
         p = "The mages of the High Order have zero regard for the consequences of their magical meddling.",
-        q = "Illaya Amberwind",
+        q = "Meddlesome Mages",
       },
       {
         b = {
@@ -125640,7 +125640,7 @@ QuestCueZones = {
         id = 92703,
         ko = "그런데 대신 영웅을 발견함.",
         p = "But instead I found a hero.",
-        q = "Alvarion Windfield",
+        q = "Deliver the News",
       },
       {
         b = {
@@ -125692,7 +125692,7 @@ QuestCueZones = {
         id = 93159,
         ko = "숲 정령들이 노력하지만 결국 나한테 노래만 불러줌.",
         p = "The forest spirits try, but they just end up singing at me.",
-        q = "Strange Hermit",
+        q = "The Strange Hermit",
       },
       {
         b = {
@@ -125701,7 +125701,7 @@ QuestCueZones = {
         id = 93159,
         ko = "그건 그 나름대로 좋지만 대화가 흥미롭진 않음.",
         p = "That's nice in its own way, but not exactly s-stimulating conversation.",
-        q = "Strange Hermit",
+        q = "The Strange Hermit",
       },
       {
         b = {
@@ -125711,7 +125711,7 @@ QuestCueZones = {
         id = 93160,
         ko = "밖은 위험해서 거대한 새 먹이가 되긴 싫음!",
         p = "It's dangerous out there and I'd rather not become a giant bird's lunch!",
-        q = "Strange Hermit",
+        q = "The Forest's Bounty",
       },
       {
         b = {
@@ -125720,7 +125720,7 @@ QuestCueZones = {
         id = 93172,
         ko = "들어본 적 없는 노래인데 분명 노래고 너무 슬픔.",
         p = "It's not like any song I've heard before, but its definitely a song and its... just so sad.",
-        q = "Strange Hermit",
+        q = "Free the Hollows",
       },
       {
         b = {
@@ -125763,7 +125763,7 @@ QuestCueZones = {
         id = 92544,
         ko = "여기서 너처럼 뛰어들지 않으려고 안간힘을 씀.",
         p = "It was all I could do to stop myself from going over and joining you from my position here.",
-        q = "Hanaa Nightwind",
+        q = "Al'Aketh Thugs",
       },
       {
         b = {
@@ -125794,7 +125794,7 @@ QuestCueZones = {
         id = 94897,
         ko = "모든 게 있었고 우리 삶이 막 시작된 것 같음...",
         p = "There was so much... it feels as if our lives together had just started.",
-        q = "Ealaane Nimbuswalker",
+        q = "The Fate of a Loved One",
       },
       {
         b = {
@@ -125805,7 +125805,7 @@ QuestCueZones = {
         id = 94897,
         ko = "세상이 내 집과 사랑을 모두 빼앗아 잔인함.",
         p = "The world is cruel to take both my home and my love from me.",
-        q = "Ealaane Nimbuswalker",
+        q = "The Fate of a Loved One",
       },
     },
     extra = {},
@@ -125828,17 +125828,17 @@ QuestCueZones = {
     lines = {
       {
         main = true,
-        name = "Constable Aonda",
+        name = "Welcome to Shen'dar Village",
         steps = {
           {
             id = 92514,
             line = "Illaya·Coriella 찾아가 대화 요청",
-            q = "Constable Aonda",
+            q = "Welcome to Shen'dar Village",
           },
           {
             id = 92515,
             line = "Prideclaw 가죽 10개 수집 요구",
-            q = "Indari Sunseam",
+            q = "The Problem With Prideclaws",
           },
           {
             id = 92553,
@@ -125848,22 +125848,22 @@ QuestCueZones = {
           {
             id = 92516,
             line = "Hippogryph 무리 처치 요구",
-            q = "Teeri Wellwind",
+            q = "Hippogryph Harrassment",
           },
           {
             id = 92517,
             line = "Badwind Bennic 산적 10명 처치 요구",
-            q = "Constable Aonda",
+            q = "The Criminal Element",
           },
           {
             id = 93319,
             line = "Pilfered Windstone 10개 수집 요구",
-            q = "Teeri Wellwind",
+            q = "Pilfered Windstones",
           },
           {
             id = 93951,
             line = "Hippogryph Down 깃털 8개 수집 요구",
-            q = "Taleen Shimmerthread",
+            q = "A Little Beauty",
           },
           {
             id = 93036,
@@ -125878,37 +125878,37 @@ QuestCueZones = {
           {
             id = 92528,
             line = "Falaath Village 둘러보며 사이비 의도 파악",
-            q = "Constable Aonda",
+            q = "Among the Faithful",
           },
           {
             id = 92550,
             line = "Stormcallers·Cyclas 처치 요구",
-            q = "Constable Aonda",
+            q = "Havoc in the Highlands",
           },
           {
             id = 92551,
             line = "Stolen Supplies 10묶음 수집",
-            q = "Danarii Bellowveil",
+            q = "Stolen Supplies",
           },
           {
             id = 93926,
             line = "Vaaniel 찾아 western 탑 점검",
-            q = "Constable Aonda",
+            q = "The Western Watch",
           },
           {
             id = 93927,
             line = "죽은 peacekeeper 쪽지 회수·읽기 요구",
-            q = "Constable Aonda",
+            q = "A Last Request",
           },
           {
             id = 92579,
             line = "Aonda 보고서를 Valennia에게 전달",
-            q = "Valennia Stormfist",
+            q = "To Valanaar",
           },
           {
             id = 92700,
             line = "Ayessa Dawnsinger 찾기",
-            q = "Valennia Stormfist",
+            q = "The Grand Skyseer",
           },
           {
             id = 93318,
@@ -125943,12 +125943,12 @@ QuestCueZones = {
           {
             id = 93948,
             line = "Shadowsong Family Signet 전달",
-            q = "Talaanis Shadowsong",
+            q = "Deliver the Signet",
           },
           {
             id = 93949,
             line = "Enchanted Skyhopper 8마리 처치 요구",
-            q = "Valennia Stormfist",
+            q = "Bugged",
           },
           {
             id = 92871,
@@ -125958,32 +125958,32 @@ QuestCueZones = {
           {
             id = 93320,
             line = "Yorana에게 동쪽 탑 공격 보고",
-            q = "Yorana Windyreed",
+            q = "Tower Defense",
           },
           {
             id = 92642,
             line = "Healers 4·Brawlers 8 처치 요구",
-            q = "Yorana Windyreed",
+            q = "Disrupting Logistics",
           },
           {
             id = 92645,
             line = "Commander Belguilos 처치 요구",
-            q = "Yorana Windyreed",
+            q = "Breaking the Breaker",
           },
           {
             id = 92880,
             line = "Yorana 보고서를 Valennia에게 전달",
-            q = "Valennia Stormfist",
+            q = "Return to Valanaar",
           },
           {
             id = 92881,
             line = "Talaanis에게 watchtower 공격 상황 보고",
-            q = "Talaanis Shadowsong",
+            q = "The High Elder's Request",
           },
           {
             id = 92643,
             line = "배신자 집 찾기 (보호 조건 제시)",
-            q = "Dead Cultist",
+            q = "The Turncoat",
           },
           {
             id = 93740,
@@ -125993,22 +125993,22 @@ QuestCueZones = {
           {
             id = 98512,
             line = "Al'Aketh Assassins 10명 처치 요구",
-            q = "Fendaal Windstone",
+            q = "Al'Aketh Assassins",
           },
           {
             id = 92644,
             line = "배신자가 남긴 glowing crystal 전달",
-            q = "Talaanis Shadowsong",
+            q = "Unfortunate News",
           },
           {
             id = 94568,
             line = "Talaanis와 배신자 대화 관찰",
-            q = "Talaanis Shadowsong",
+            q = "The Cult's True Plans",
           },
           {
             id = 92640,
             line = "Valennia 지시 따라 신전 공격 준비",
-            q = "Valennia Stormfist",
+            q = "Desperate Times",
           },
           {
             id = 92708,
@@ -126018,17 +126018,17 @@ QuestCueZones = {
           {
             id = 93065,
             line = "Gustberry 동쪽 길에서 출정 준비 집합",
-            q = "Valennia Stormfist",
+            q = "Prepare for Battle",
           },
           {
             id = 92947,
             line = "",
-            q = "Hyusaa Quickbreeze",
+            q = "Making Our Move",
           },
           {
             id = 93958,
             line = "신전 안에서 Valennia와 합류 대화",
-            q = "Hyusaa Quickbreeze",
+            q = "The Inner Sanctum",
           },
           {
             id = 92646,
@@ -126065,84 +126065,84 @@ QuestCueZones = {
           {
             id = 94486,
             line = "Shrieklings 깃털 20개 수집",
-            q = "Elegael Thornpaw",
+            q = "Feathers for Binding",
           },
           {
             id = 94487,
             line = "Bloodied Heirloom 10개 수집 요구",
-            q = "Elegael Thornpaw",
+            q = "Unwanted and Unworthy",
           },
           {
             id = 94485,
             line = "Lady's Tear Moss 8개 수집 요구",
-            q = "Elegael Thornpaw",
+            q = "Tears of the Lady",
           },
           {
             id = 94488,
             line = "Haalien 처치 후 머리를 Elegael에게",
-            q = "Elegael Thornpaw",
+            q = "The Ties That Bind",
           },
           {
             id = 94489,
             line = "Nightfang Den druid 7명 치료 요구",
-            q = "Elegael Thornpaw",
+            q = "The Wounds of Betrayal",
           },
           {
             id = 94490,
             line = "Ripped Missive를 Elegael에게 전달",
-            q = "Elegael Thornpaw",
+            q = "Ripped Missive",
           },
           {
             id = 94491,
             line = "Lotheluum에게 쪽지 전달, 내통자 보고",
-            q = "Lotheluum Starbreeze",
+            q = "The Fate of the Den",
           },
           {
             id = 93165,
             line = "Al'Aketh 귀 10개 수집 요구",
-            q = "Vayn Moongaze",
+            q = "Mercy Falls on Deaf Ears",
           },
         },
         sum = "Elegael Thornpaw가 동료 치료용 약재와 Al'Aketh 처치를 요구함",
       },
       {
         main = false,
-        name = "Rorian the Dayseeker",
+        name = "Coming of Age",
         steps = {
           {
             id = 92460,
             line = "Thendal Grove에서 Rorian과 대화 요청",
-            q = "Rorian the Dayseeker",
+            q = "Coming of Age",
           },
           {
             id = 92461,
             line = "Vuldren Juvenile 8마리 처치 요구",
-            q = "Rorian the Dayseeker",
+            q = "Harmony in Balance",
           },
           {
             id = 92462,
             line = "Pesky Cirrusfly 8마리 처치 요구",
-            q = "Elatrell Featherlight",
+            q = "Infestation Investigation",
           },
           {
             id = 92474,
             line = "watchtower에서 Walk on Air로 낙하",
-            q = "Rorian the Dayseeker",
+            q = "Falling With Style",
           },
           {
             id = 92482,
             line = "Scribbled Note 읽고 Tai'ree와 대화",
-            q = "Tai'ree Farsight",
+            q = "The Way of the Hunter",
           },
           {
             id = 92483,
             line = "Simple Note 읽고 Akeri와 대화",
-            q = "Akeri Duskblade",
+            q = "At Home in the Shadows",
           },
           {
             id = 92484,
             line = "Recall Crystal 조사 후 Boro와 대화",
-            q = "Rorian the Dayseeker",
+            q = "Embracing the Elements",
           },
           {
             id = 92485,
@@ -126152,22 +126152,22 @@ QuestCueZones = {
           {
             id = 92532,
             line = "Crumpled Note 읽고 Ren 찾기",
-            q = "Blademaster Ren",
+            q = "The Warrior's Path",
           },
           {
             id = 92463,
             line = "Cirrusfly Queen 처치 요구",
-            q = "Elatrell Featherlight",
+            q = "The Cirrusfly Queen",
           },
           {
             id = 92464,
             line = "Yala Windwatcher와 대화",
-            q = "Yala Windwatcher",
+            q = "Elemental Unrest",
           },
           {
             id = 92465,
             line = "Roiling Winds 6·Converts 7 처치",
-            q = "Yala Windwatcher",
+            q = "Agitators",
           },
           {
             id = 92466,
@@ -126187,7 +126187,7 @@ QuestCueZones = {
           {
             id = 92469,
             line = "Al'Aketh 소식을 Rorian에게 전달",
-            q = "Rorian the Dayseeker",
+            q = "Return to Rorian",
           },
           {
             id = 92471,
@@ -126197,32 +126197,32 @@ QuestCueZones = {
           {
             id = 92473,
             line = "Scrawny Ursera Claws 6개 수집 요구",
-            q = "Valreaa Valewind",
+            q = "Aggressive Encroachment",
           },
           {
             id = 93552,
             line = "Windstone Cluster 15개 수집 요구",
-            q = "Dalia the Collector",
+            q = "Harvesting Windstones",
           },
           {
             id = 92470,
             line = "Urs'anah 머리 가져오기 시련 요구",
-            q = "Aetheen of the Gales",
+            q = "Foul Matriarch",
           },
           {
             id = 92472,
             line = "Aonda에게 보고 요청",
-            q = "Aetheen of the Gales",
+            q = "The Next Step",
           },
           {
             id = 96638,
             line = "Shen'dar 근처 Raan Wildwind 찾기",
-            q = "Raan Wildwind",
+            q = "The Adventurer",
           },
           {
             id = 96101,
             line = "Raan 캠프파이어에서 /sit 휴식 버프",
-            q = "Raan Wildwind",
+            q = "The Great Outdoors",
           },
           {
             id = 96646,
@@ -126289,17 +126289,17 @@ QuestCueZones = {
       },
       {
         main = false,
-        name = "Illaya Amberwind",
+        name = "The Windshapers",
         steps = {
           {
             id = 92595,
             line = "Illaya 대화 청취 요구",
-            q = "Illaya Amberwind",
+            q = "The Windshapers",
           },
           {
             id = 94411,
             line = "High Order Apprentice 6명 처치 요구",
-            q = "Illaya Amberwind",
+            q = "Meddlesome Mages",
           },
         },
         sum = "Illaya Amberwind가 High Order 견습 6명 처치를 요구함",
@@ -126346,7 +126346,7 @@ QuestCueZones = {
           {
             id = 92703,
             line = "Valanaar에서 Alvarion에게 보고 요청",
-            q = "Alvarion Windfield",
+            q = "Deliver the News",
           },
         },
         sum = "Aamelia Windfield가 과수원 수확과 산적 처치를 요구함",
@@ -126429,22 +126429,22 @@ QuestCueZones = {
       },
       {
         main = false,
-        name = "Strange Hermit — Strange Hermit",
+        name = "Strange Hermit — The Strange Hermit",
         steps = {
           {
             id = 93159,
             line = "Strange Hermit 대화 청취",
-            q = "Strange Hermit",
+            q = "The Strange Hermit",
           },
           {
             id = 93160,
             line = "Shadowgale Acorn 8개 수집 요구",
-            q = "Strange Hermit",
+            q = "The Forest's Bounty",
           },
           {
             id = 93172,
             line = "Wind Hollow 10개 처치 요구",
-            q = "Strange Hermit",
+            q = "Free the Hollows",
           },
           {
             id = 93161,
@@ -126475,7 +126475,7 @@ QuestCueZones = {
         n = "Ayessa Dawnsinger",
         note = "",
         quests = {
-          "Valennia Stormfist",
+          "Desperate Times",
           "A Grand Adventure",
         },
         where = "",
@@ -126484,8 +126484,8 @@ QuestCueZones = {
         n = "Illaya Amberwind",
         note = "",
         quests = {
-          "Constable Aonda",
-          "Illaya Amberwind",
+          "Welcome to Shen'dar Village",
+          "The Windshapers",
         },
         where = "",
       },
@@ -126494,7 +126494,7 @@ QuestCueZones = {
         note = "",
         quests = {
           "Camping 101: Engineering",
-          "Strange Hermit",
+          "The Strange Hermit",
         },
         where = "",
       },
@@ -126502,7 +126502,7 @@ QuestCueZones = {
         n = "Talaanis Shadowsong",
         note = "",
         quests = {
-          "Talaanis Shadowsong",
+          "The Cult's True Plans",
           "The Fate of Zephras",
         },
         where = "",
@@ -126511,8 +126511,8 @@ QuestCueZones = {
         n = "Valennia Stormfist",
         note = "",
         quests = {
-          "Valennia Stormfist",
-          "Valennia Stormfist",
+          "Desperate Times",
+          "Prepare for Battle",
         },
         where = "",
       },
@@ -126521,7 +126521,7 @@ QuestCueZones = {
         note = "",
         quests = {
           "Violent Winds (Temp Disabled)",
-          "Strange Hermit",
+          "Free the Hollows",
         },
         where = "",
       },
@@ -126529,7 +126529,7 @@ QuestCueZones = {
         n = "Al'Aketh Blademaster",
         note = "",
         quests = {
-          "Hyusaa Quickbreeze",
+          "Making Our Move",
         },
         where = "",
       },
@@ -126537,7 +126537,7 @@ QuestCueZones = {
         n = "Al'Aketh Guardian",
         note = "",
         quests = {
-          "Hyusaa Quickbreeze",
+          "Making Our Move",
         },
         where = "",
       },
@@ -126545,7 +126545,7 @@ QuestCueZones = {
         n = "Al'Aketh Spiritcaller",
         note = "",
         quests = {
-          "Hyusaa Quickbreeze",
+          "Making Our Move",
         },
         where = "",
       },
@@ -126554,7 +126554,7 @@ QuestCueZones = {
       {
         n = "Raan Wildwind",
         quests = {
-          "Raan Wildwind",
+          "The Great Outdoors",
           "Camping 101: Cooking",
           "Camping 101: Alchemy",
           "Camping 101: Blacksmithing",
@@ -126571,13 +126571,13 @@ QuestCueZones = {
       {
         n = "Rorian the Dayseeker",
         quests = {
-          "Rorian the Dayseeker",
-          "Tai'ree Farsight",
-          "Akeri Duskblade",
-          "Rorian the Dayseeker",
+          "Harmony in Balance",
+          "The Way of the Hunter",
+          "At Home in the Shadows",
+          "Embracing the Elements",
           "A Student of Nature",
-          "Blademaster Ren",
-          "Yala Windwatcher",
+          "The Warrior's Path",
+          "Elemental Unrest",
           "Aetheen of the Gales",
         },
         role = "의뢰인",
@@ -126588,14 +126588,14 @@ QuestCueZones = {
       {
         n = "Valennia Stormfist",
         quests = {
-          "Valennia Stormfist",
-          "Valennia Stormfist",
-          "Talaanis Shadowsong",
-          "Yorana Windyreed",
+          "Bugged",
+          "The Grand Skyseer",
+          "The High Elder's Request",
+          "Tower Defense",
           "Confront Lorthuna",
-          "Hyusaa Quickbreeze",
-          "Valennia Stormfist",
-          "Valennia Stormfist",
+          "Making Our Move",
+          "Prepare for Battle",
+          "To Valanaar",
         },
         role = "의뢰인",
         side = "Both",
@@ -126605,14 +126605,14 @@ QuestCueZones = {
       {
         n = "Constable Aonda",
         quests = {
-          "Constable Aonda",
-          "Constable Aonda",
-          "Constable Aonda",
-          "Valennia Stormfist",
+          "Welcome to Shen'dar Village",
+          "The Criminal Element",
+          "Havoc in the Highlands",
+          "To Valanaar",
           "Infiltrating the Cult",
-          "Constable Aonda",
-          "Talaanis Shadowsong",
-          "Aetheen of the Gales",
+          "The Western Watch",
+          "Deliver the Signet",
+          "The Next Step",
         },
         role = "의뢰인",
         side = "Both",
@@ -126629,7 +126629,7 @@ QuestCueZones = {
           "A Grand Adventure",
           "The Fate of Zephras",
           "The Earthen Ring",
-          "Valennia Stormfist",
+          "The Grand Skyseer",
         },
         role = "의뢰인",
         side = "Horde",
@@ -126639,14 +126639,14 @@ QuestCueZones = {
       {
         n = "Elegael Thornpaw",
         quests = {
-          "Elegael Thornpaw",
-          "Elegael Thornpaw",
-          "Elegael Thornpaw",
-          "Elegael Thornpaw",
-          "Elegael Thornpaw",
-          "Lotheluum Starbreeze",
+          "Feathers for Binding",
+          "Unwanted and Unworthy",
+          "The Ties That Bind",
+          "Tears of the Lady",
+          "The Wounds of Betrayal",
+          "The Fate of the Den",
           "Unnerving Silence",
-          "Elegael Thornpaw",
+          "Ripped Missive",
         },
         role = "의뢰인",
         side = "Both",
@@ -126661,7 +126661,7 @@ QuestCueZones = {
           "Ornery Ornery Galestriders",
           "The Hills Have Eyes",
           "Standing Our Ground",
-          "Alvarion Windfield",
+          "Deliver the News",
           "Blood Tithe",
           "What Is My Purpose?",
         },
@@ -126673,13 +126673,13 @@ QuestCueZones = {
       {
         n = "Talaanis Shadowsong",
         quests = {
-          "Valennia Stormfist",
-          "Dead Cultist",
-          "Talaanis Shadowsong",
+          "Desperate Times",
+          "The Turncoat",
+          "The Cult's True Plans",
           "What Comes Next",
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
+          "Deliver the Signet",
+          "Unfortunate News",
+          "The High Elder's Request",
           "The Fate of Zephras",
         },
         role = "의뢰인",
@@ -126705,9 +126705,9 @@ QuestCueZones = {
         n = "Strange Hermit",
         quests = {
           "Camping 101: Engineering",
-          "Strange Hermit",
-          "Strange Hermit",
-          "Strange Hermit",
+          "The Strange Hermit",
+          "The Forest's Bounty",
+          "Free the Hollows",
         },
         role = "의뢰인",
         side = "Both",
@@ -126717,9 +126717,9 @@ QuestCueZones = {
       {
         n = "Aetheen of the Gales",
         quests = {
-          "Aetheen of the Gales",
-          "Aetheen of the Gales",
-          "Raan Wildwind",
+          "Foul Matriarch",
+          "The Next Step",
+          "The Adventurer",
           "Aetheen of the Gales",
         },
         role = "의뢰인",
@@ -126730,10 +126730,10 @@ QuestCueZones = {
       {
         n = "Yorana Windyreed",
         quests = {
-          "Yorana Windyreed",
-          "Yorana Windyreed",
-          "Valennia Stormfist",
-          "Yorana Windyreed",
+          "Disrupting Logistics",
+          "Breaking the Breaker",
+          "Return to Valanaar",
+          "Tower Defense",
         },
         role = "의뢰인",
         side = "Both",
@@ -126744,8 +126744,8 @@ QuestCueZones = {
         n = "Ealaane Nimbuswalker",
         quests = {
           "Eluvi'ana",
-          "Ealaane Nimbuswalker",
-          "Ealaane Nimbuswalker",
+          "Aid For The Refugees",
+          "The Fate of a Loved One",
           "The Ancient Hilt",
         },
         role = "의뢰인",
@@ -126769,9 +126769,9 @@ QuestCueZones = {
       {
         n = "Illaya Amberwind",
         quests = {
-          "Illaya Amberwind",
-          "Illaya Amberwind",
-          "Constable Aonda",
+          "The Windshapers",
+          "Meddlesome Mages",
+          "Welcome to Shen'dar Village",
         },
         role = "의뢰인",
         side = "Horde",
@@ -126783,7 +126783,7 @@ QuestCueZones = {
         quests = {
           "Call of Earth",
           "Call of Earth",
-          "Rorian the Dayseeker",
+          "Embracing the Elements",
           "Call of Earth",
         },
         role = "의뢰인",
@@ -126794,8 +126794,8 @@ QuestCueZones = {
       {
         n = "Elatrell Featherlight",
         quests = {
-          "Elatrell Featherlight",
-          "Elatrell Featherlight",
+          "Infestation Investigation",
+          "The Cirrusfly Queen",
         },
         role = "의뢰인",
         side = "Both",
@@ -126805,8 +126805,8 @@ QuestCueZones = {
       {
         n = "Teeri Wellwind",
         quests = {
-          "Teeri Wellwind",
-          "Teeri Wellwind",
+          "Hippogryph Harrassment",
+          "Pilfered Windstones",
         },
         role = "의뢰인",
         side = "Both",
@@ -126816,9 +126816,9 @@ QuestCueZones = {
       {
         n = "Yala Windwatcher",
         quests = {
-          "Yala Windwatcher",
-          "Rorian the Dayseeker",
-          "Yala Windwatcher",
+          "Agitators",
+          "Return to Rorian",
+          "Elemental Unrest",
         },
         role = "의뢰인",
         side = "Both",
@@ -126841,7 +126841,7 @@ QuestCueZones = {
         quests = {
           "The Great Ursera Spirit",
           "Unnerving Silence",
-          "Lotheluum Starbreeze",
+          "The Fate of the Den",
         },
         role = "의뢰인",
         side = "Both",
@@ -126865,7 +126865,7 @@ QuestCueZones = {
         quests = {
           "Falaath Village",
           "Infiltrating the Cult",
-          "Constable Aonda",
+          "Havoc in the Highlands",
         },
         role = "적 세력",
         side = "Both",
@@ -126875,14 +126875,14 @@ QuestCueZones = {
       {
         n = "Al'Aketh",
         quests = {
-          "Yala Windwatcher",
+          "Agitators",
           "Call of Earth",
-          "Rorian the Dayseeker",
-          "Aetheen of the Gales",
-          "Hanaa Nightwind",
-          "Illaya Amberwind",
-          "Constable Aonda",
-          "Danarii Bellowveil",
+          "Return to Rorian",
+          "The Next Step",
+          "Al'Aketh Thugs",
+          "The Windshapers",
+          "Havoc in the Highlands",
+          "Stolen Supplies",
         },
         role = "적 세력",
         side = "",
@@ -126892,10 +126892,10 @@ QuestCueZones = {
       {
         n = "Windshapers",
         quests = {
-          "Constable Aonda",
-          "Illaya Amberwind",
+          "Welcome to Shen'dar Village",
+          "The Windshapers",
           "What Is My Purpose?",
-          "Valennia Stormfist",
+          "The Grand Skyseer",
           "The Broken Construct",
           "Unwelcome Spirits",
           "Call of Fire",
@@ -126909,14 +126909,14 @@ QuestCueZones = {
       {
         n = "High Order",
         quests = {
-          "Constable Aonda",
-          "Illaya Amberwind",
-          "Valennia Stormfist",
-          "Valennia Stormfist",
+          "Welcome to Shen'dar Village",
+          "Meddlesome Mages",
+          "Bugged",
+          "The Grand Skyseer",
           "The Broken Construct",
           "A Firm Response",
-          "Valennia Stormfist",
-          "Hyusaa Quickbreeze",
+          "Desperate Times",
+          "Making Our Move",
         },
         role = "적 세력",
         side = "",
@@ -126926,9 +126926,9 @@ QuestCueZones = {
       {
         n = "Al'Akir",
         quests = {
-          "Aetheen of the Gales",
+          "The Next Step",
           "zzOLD UNUSED Cult Ambush",
-          "Constable Aonda",
+          "Among the Faithful",
           "Falaath Village",
           "Infiltrating the Cult",
           "The Fate of Zephras",
@@ -126941,9 +126941,9 @@ QuestCueZones = {
       {
         n = "Lorthuna",
         quests = {
-          "Hanaa Nightwind",
-          "Constable Aonda",
-          "Valennia Stormfist",
+          "Al'Aketh Thugs",
+          "Among the Faithful",
+          "Desperate Times",
           "Confront Lorthuna",
           "The Fate of Zephras",
         },
@@ -126955,8 +126955,8 @@ QuestCueZones = {
       {
         n = "High Elder Shadowsong",
         quests = {
-          "Talaanis Shadowsong",
-          "Talaanis Shadowsong",
+          "Unfortunate News",
+          "The High Elder's Request",
           "The Fate of Zephras",
           "What Comes Next",
         },
@@ -126968,7 +126968,7 @@ QuestCueZones = {
       {
         n = "High Priestess Lorthuna",
         quests = {
-          "Hanaa Nightwind",
+          "Al'Aketh Thugs",
           "Confront Lorthuna",
         },
         role = "적 우두머리",
@@ -127060,7 +127060,7 @@ QuestCueZones = {
           {
             id = 94414,
             line = "Halaan에게 gift 빌려 pylon 보기",
-            q = "Halaan Hawk-Eye",
+            q = "The Anchors of Zephras",
           },
         },
         place = "Halaan Hawk-Eye",
@@ -127070,7 +127070,7 @@ QuestCueZones = {
           {
             id = 92598,
             line = "Convergence에서 Skysight 사용",
-            q = "Ventaari Brightwish",
+            q = "The Gift of Skysight",
           },
         },
         place = "Ventaari Brightwish",
@@ -127080,7 +127080,7 @@ QuestCueZones = {
           {
             id = 92544,
             line = "Al'Aketh 4종과 Malduko 처치",
-            q = "Hanaa Nightwind",
+            q = "Al'Aketh Thugs",
           },
         },
         place = "Hanaa Nightwind",
@@ -127090,7 +127090,7 @@ QuestCueZones = {
           {
             id = 93317,
             line = "Windsong Crawler Meat 6개 수집 요구",
-            q = "Nyalah Brightfire",
+            q = "Crab Season",
           },
         },
         place = "Nyalah Brightfire",
@@ -127110,12 +127110,12 @@ QuestCueZones = {
           {
             id = 94896,
             line = "Abandoned Belongings 8개 수집 요구",
-            q = "Ealaane Nimbuswalker",
+            q = "Aid For The Refugees",
           },
           {
             id = 94897,
             line = "Ban'aethal에서 Resaan 찾기",
-            q = "Ealaane Nimbuswalker",
+            q = "The Fate of a Loved One",
           },
         },
         place = "Ealaane Nimbuswalker",
@@ -130379,4 +130379,4 @@ QuestCueZones = {
     z = "Zul'Gurub",
   },
 }
-QuestCueZonesMeta = { baked = "2026-11-20 14:51", count = 122 }
+QuestCueZonesMeta = { baked = "2026-12-08 13:17", count = 122 }
